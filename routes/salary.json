@@ -106,6 +106,17 @@
         "ru": "Подайте обращение в территориальную инспекцию лично, почтой или электронно через Виртуальную приёмную."
       },
       "onlineUrl": "https://pm.gov.uz"
+    },
+    "court-civil": {
+      "name": {
+        "uz": "Fuqarolik ishlari boʻyicha tumanlararo (tuman, shahar) sud",
+        "ru": "Межрайонный (районный, городской) суд по гражданским делам"
+      },
+      "howToSubmit": {
+        "uz": "Arizani ish beruvchi joylashgan yoki oʻz yashash joyingizdagi sudga bering. Elektron shaklda cabinet.sud.uz orqali yuborish mumkin.",
+        "ru": "Подайте заявление в суд по месту нахождения работодателя или по своему месту жительства. Электронно - через cabinet.sud.uz."
+      },
+      "onlineUrl": "https://cabinet.sud.uz"
     }
   },
   "documents": {
@@ -156,6 +167,34 @@
           "ru": "Копия трудового договора"
         }
       ]
+    },
+    "salary-court-order": {
+      "title": {
+        "uz": "Ish haqini undirish toʻgʻrisida sud buyrugʻi berish haqida ariza",
+        "ru": "Заявление о выдаче судебного приказа о взыскании заработной платы"
+      },
+      "addressee": {
+        "uz": "[districtNom|Tuman] fuqarolik ishlari boʻyicha tumanlararo sudiga",
+        "ru": "В [districtNom|районный] межрайонный суд по гражданским делам"
+      },
+      "body": {
+        "uz": "Undiruvchi: [fioAddress|F.I.Sh., manzil]. Qarzdor: [employerFull|tashkilot nomi va rekvizitlari].\n\nMen [position|lavozim] lavozimida ishlayman. Menga hisoblangan {{salaryAmount}} miqdoridagi ish haqi {{delayDays}} kundan beri toʻlanmagan. Ish beruvchiga yozma talab berilgan, Davlat mehnat inspeksiyasiga murojaat qilingan, qarz toʻlanmagan.\n\nMehnat kodeksining 253 va 333-moddalariga, Fuqarolik protsessual kodeksining 170 va 171-moddalariga asosan qarzdordan {{salaryAmount}} miqdoridagi ish haqi va kechiktirilgani uchun kompensatsiyani undirish toʻgʻrisida sud buyrugʻi berishingizni soʻrayman.",
+        "ru": "Взыскатель: [fioAddress|Ф.И.О., адрес]. Должник: [employerFull|наименование и реквизиты организации].\n\nЯ работаю в должности [position|должность]. Начисленная мне заработная плата в размере {{salaryAmount}} не выплачивается {{delayDays}} дн. Работодателю вручено письменное требование, подано обращение в Государственную инспекцию труда, долг не погашен.\n\nНа основании статей 253 и 333 Трудового кодекса, статей 170 и 171 Гражданского процессуального кодекса прошу выдать судебный приказ о взыскании с должника заработной платы в размере {{salaryAmount}} и компенсации за задержку."
+      },
+      "attachments": [
+        {
+          "uz": "Mehnat shartnomasi nusxasi",
+          "ru": "Копия трудового договора"
+        },
+        {
+          "uz": "Ish haqi hisoblangani haqida maʼlumotnoma yoki hisob-kitob varaqasi",
+          "ru": "Справка о начисленной зарплате или расчётный листок"
+        },
+        {
+          "uz": "Ish beruvchiga berilgan talab nusxasi",
+          "ru": "Копия требования работодателю"
+        }
+      ]
     }
   },
   "legalBasis": {
@@ -184,6 +223,69 @@
       },
       "article": "28",
       "lexUrl": "https://lex.uz/docs/3336171",
+      "checkedAt": "2026-11-30"
+    },
+    "tk-560": {
+      "act": {
+        "uz": "Mehnat kodeksi",
+        "ru": "Трудовой кодекс"
+      },
+      "article": "560",
+      "lexUrl": "https://lex.uz/docs/6257291",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-171": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "170, 171",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-177": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "170, 177",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-181": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "180, 181",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-202": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "202",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-207": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "207",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-385-1": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "385¹",
+      "lexUrl": "https://lex.uz/docs/3517334",
       "checkedAt": "2026-11-30"
     }
   },
@@ -516,10 +618,18 @@
         "ru": "Следующий шаг: суд"
       },
       "body": {
-        "uz": "Sud bosqichi keyingi versiyada qoʻshiladi. Hozir ishni barcha hujjatlar bilan yuristga topshirish mumkin.",
-        "ru": "Судебная часть маршрута появится в следующей версии. Сейчас дело можно передать юристу со всеми документами."
+        "uz": "Ish haqi boʻyicha sudga buyruq tartibida murojaat qilish mumkin - majlissiz va tez. Ariza profilingiz maʼlumotlari bilan toʻldiriladi.",
+        "ru": "По зарплате можно обратиться в суд в приказном порядке - без заседания и быстро. Заявление заполняется данными вашего профиля."
       },
       "options": [
+        {
+          "id": "court",
+          "label": {
+            "uz": "Sud buyrugʻi uchun ariza",
+            "ru": "Заявление о судебном приказе"
+          },
+          "to": "act-salary-court"
+        },
         {
           "id": "lawyer",
           "label": {
@@ -527,6 +637,99 @@
             "ru": "Подключить юриста"
           },
           "to": "spec-lawyer"
+        }
+      ]
+    },
+    {
+      "id": "act-salary-court",
+      "kind": "action",
+      "station": "keyingi",
+      "authority": "court-civil",
+      "documentId": "salary-court-order",
+      "legalBasisIds": [
+        "gpk-171",
+        "tk-560"
+      ],
+      "title": {
+        "uz": "Sud buyrugʻi uchun ariza tayyor",
+        "ru": "Заявление о судебном приказе готово"
+      },
+      "body": {
+        "uz": "Ish haqi boʻyicha arizada davlat boji toʻlanmaydi. Buyruq uch kun ichida chiqariladi.",
+        "ru": "По зарплате госпошлина не платится. Приказ выдаётся в течение трёх дней."
+      },
+      "steps": [
+        {
+          "uz": "Mehnat shartnomasi va ish haqi maʼlumotnomasini ilova qiling",
+          "ru": "Приложите трудовой договор и справку о зарплате"
+        },
+        {
+          "uz": "cabinet.sud.uz orqali yoki sud devonxonasiga topshiring",
+          "ru": "Подайте через cabinet.sud.uz или в канцелярию суда"
+        }
+      ],
+      "options": [
+        {
+          "id": "submitted",
+          "label": {
+            "uz": "Topshirildi",
+            "ru": "Подано"
+          },
+          "to": "wait-salary-court"
+        }
+      ]
+    },
+    {
+      "id": "wait-salary-court",
+      "kind": "wait",
+      "station": "keyingi",
+      "title": {
+        "uz": "Sud buyrugʻini kutyapmiz",
+        "ru": "Ждём судебного приказа"
+      },
+      "body": {
+        "uz": "Buyruq uch kun ichida chiqariladi, keyin ish beruvchida eʼtiroz uchun oʻn kun bor. Barcha sanalar kalendarda.",
+        "ru": "Приказ выдаётся в течение трёх дней, затем у работодателя десять дней на возражения. Все даты - в календаре."
+      },
+      "options": [
+        {
+          "id": "issued",
+          "label": {
+            "uz": "Buyruq chiqdi",
+            "ru": "Приказ выдан"
+          },
+          "to": "done-court-order"
+        },
+        {
+          "id": "objected",
+          "label": {
+            "uz": "Ish beruvchi eʼtiroz bildirdi",
+            "ru": "Работодатель возразил"
+          },
+          "to": "spec-lawyer"
+        }
+      ]
+    },
+    {
+      "id": "done-court-order",
+      "kind": "done",
+      "station": "keyingi",
+      "title": {
+        "uz": "Sud buyrugʻi chiqdi",
+        "ru": "Судебный приказ выдан"
+      },
+      "body": {
+        "uz": "Uch oygacha boʻlgan ish haqi boʻyicha buyruq darhol ijro etiladi. Uni Majburiy ijro byurosiga bering.",
+        "ru": "Приказ о зарплате не более чем за три месяца исполняется немедленно. Передайте его в Бюро принудительного исполнения."
+      },
+      "options": [
+        {
+          "id": "paid",
+          "label": {
+            "uz": "Toʻlandi",
+            "ru": "Выплатили"
+          },
+          "to": "done-paid"
         }
       ]
     },
@@ -598,6 +801,144 @@
           },
           "to": "q-what"
         }
+      ]
+    }
+  ],
+  "courtTerms": [
+    {
+      "id": "file-limit",
+      "label": {
+        "uz": "Sudga murojaat qilishning oxirgi kuni",
+        "ru": "Последний день обращения в суд"
+      },
+      "explain": {
+        "uz": "Ish haqi boʻyicha nizoda xodim buzilish haqida bilgan kundan boshlab olti oy ichida sudga murojaat qilishi mumkin. Bu yerda muddat javobingizdagi kechikishning birinchi kunidan hisoblangan. Uzrli sabab bilan oʻtkazib yuborilgan muddatni sud tiklashi mumkin.",
+        "ru": "По спору о зарплате работник может обратиться в суд в течение шести месяцев со дня, когда узнал о нарушении. Здесь срок считается с первого дня задержки из вашего ответа. Пропущенный по уважительной причине срок суд может восстановить."
+      },
+      "legalBasisId": "tk-560",
+      "anchor": {
+        "event": "answered",
+        "nodeId": "q-days",
+        "back": {
+          "field": "delayDays",
+          "unit": "day"
+        }
+      },
+      "offset": {
+        "amount": 6,
+        "unit": "month"
+      },
+      "hideAfter": [
+        "wait-salary-court",
+        "done-paid"
+      ]
+    },
+    {
+      "id": "order-issue",
+      "label": {
+        "uz": "Sud buyrugʻini chiqaradi",
+        "ru": "Суд выдаёт судебный приказ"
+      },
+      "explain": {
+        "uz": "Sud buyrugʻi majlissiz, ariza kelgan kundan boshlab uch kun ichida chiqariladi. Nusxasi darhol ish beruvchiga yuboriladi.",
+        "ru": "Судебный приказ выдаётся без заседания, в течение трёх дней со дня поступления заявления. Копию сразу направляют работодателю."
+      },
+      "legalBasisId": "gpk-177",
+      "anchor": {
+        "event": "submitted",
+        "nodeId": "act-salary-court"
+      },
+      "offset": {
+        "amount": 3,
+        "unit": "day"
+      }
+    },
+    {
+      "id": "order-objection",
+      "label": {
+        "uz": "Ish beruvchi eʼtirozi uchun oxirgi kun",
+        "ru": "Последний день для возражений работодателя"
+      },
+      "explain": {
+        "uz": "Ish beruvchi buyruq nusxasini olgan kundan boshlab oʻn kun ichida eʼtiroz bildirishi mumkin, shuning uchun sana taxminiy. Uch oygacha boʻlgan ish haqi boʻyicha buyruq bu muddatni kutmasdan darhol ijro etiladi.",
+        "ru": "Работодатель может возразить в течение десяти дней со дня получения копии приказа, поэтому дата примерная. Приказ о зарплате не более чем за три месяца исполняется немедленно, не дожидаясь этого срока."
+      },
+      "legalBasisId": "gpk-181",
+      "anchor": {
+        "term": "order-issue"
+      },
+      "offset": {
+        "amount": 10,
+        "unit": "day"
+      }
+    },
+    {
+      "id": "claim-prep",
+      "conditional": true,
+      "label": {
+        "uz": "Eʼtiroz boʻlsa - ishni sudga tayyorlash",
+        "ru": "Если возразит - подготовка дела"
+      },
+      "explain": {
+        "uz": "Agar ish beruvchi eʼtiroz bildirsa, sud buyruqni bekor qiladi va talab daʼvo tartibida koʻriladi. Ishni sud muhokamasiga tayyorlash daʼvo qabul qilingan kundan boshlab oʻn kundan oshmaydi. Sana daʼvo darhol berilgan deb hisoblangan.",
+        "ru": "Если работодатель возразит, суд отменит приказ, и требование рассматривается в исковом порядке. Подготовка дела к разбирательству занимает не больше десяти дней со дня принятия заявления. Дата рассчитана так, как если бы иск подали сразу."
+      },
+      "legalBasisId": "gpk-202",
+      "anchor": {
+        "term": "order-objection"
+      },
+      "offset": {
+        "amount": 10,
+        "unit": "day"
+      },
+      "hideAfter": [
+        "done-court-order"
+      ]
+    },
+    {
+      "id": "claim-decision",
+      "conditional": true,
+      "label": {
+        "uz": "Eʼtiroz boʻlsa - sud qarori",
+        "ru": "Если возразит - решение суда"
+      },
+      "explain": {
+        "uz": "Ish tayyorgarlik tugaganidan keyin bir oydan kechiktirmay koʻriladi va hal qilinadi.",
+        "ru": "Дело рассматривается и разрешается не позднее одного месяца после окончания подготовки."
+      },
+      "legalBasisId": "gpk-207",
+      "anchor": {
+        "term": "claim-prep"
+      },
+      "offset": {
+        "amount": 1,
+        "unit": "month"
+      },
+      "hideAfter": [
+        "done-court-order"
+      ]
+    },
+    {
+      "id": "appeal",
+      "conditional": true,
+      "label": {
+        "uz": "Apellyatsiya muddati, keyin qaror kuchga kiradi",
+        "ru": "Срок апелляции, затем решение вступает в силу"
+      },
+      "explain": {
+        "uz": "Qarorga u qabul qilingan kundan boshlab bir oy ichida apellyatsiya shikoyati berish mumkin. Shikoyat boʻlmasa, qaror qonuniy kuchga kiradi va ijroga yuboriladi.",
+        "ru": "На решение можно подать апелляционную жалобу в течение одного месяца со дня его принятия. Если жалобы нет, решение вступает в законную силу и передаётся на исполнение."
+      },
+      "legalBasisId": "gpk-385-1",
+      "anchor": {
+        "term": "claim-decision"
+      },
+      "offset": {
+        "amount": 1,
+        "unit": "month"
+      },
+      "hideAfter": [
+        "done-court-order"
       ]
     }
   ]

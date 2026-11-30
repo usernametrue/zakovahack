@@ -1,6 +1,6 @@
-import { addDays, getNode, t, type Case, type L, type Lang, type Route } from '@huquqim/engine'
+import { addDays, getNode, t, type Case, type CourtTerm, type L, type Lang, type Route } from '@huquqim/engine'
 
-export type MilestoneKind = 'done' | 'due' | 'reminder' | 'next'
+export type MilestoneKind = 'done' | 'due' | 'reminder' | 'next' | 'court'
 
 export interface Milestone {
   date: Date
@@ -55,7 +55,45 @@ export function milestones(route: Route, c: Case): Milestone[] {
       }
     }
   }
+  out.push(...courtMilestones(route, c))
   return out.sort((a, b) => a.date.getTime() - b.date.getTime())
+}
+
+function shift(d: Date, amount: number, unit: CourtTerm['offset']['unit']): Date {
+  if (unit === 'workday') return addDays(d.toISOString(), amount, 'working')
+  const x = new Date(d)
+  if (unit === 'day') x.setDate(x.getDate() + amount)
+  if (unit === 'month') x.setMonth(x.getMonth() + amount)
+  if (unit === 'year') x.setFullYear(x.getFullYear() + amount)
+  return x
+}
+
+/** Court and limitation terms of the route, counted from this case's own events and answers */
+function courtMilestones(route: Route, c: Case): Milestone[] {
+  const terms = route.courtTerms ?? []
+  const base = { caseId: c.id, routeId: route.id, color: route.color, clock: new Date(c.clock) }
+  const dates = new Map<string, Date>()
+  const out: Milestone[] = []
+  for (const term of terms) {
+    let start: Date | undefined
+    const a = term.anchor
+    if (a.term) start = dates.get(a.term)
+    else {
+      const e = c.events.find((x) => x.type === a.event && (!a.nodeId || x.nodeId === a.nodeId))
+      if (e) start = new Date(e.at)
+    }
+    if (!start) continue
+    if (a.back) {
+      const n = Number(c.answers[a.back.field])
+      if (!Number.isFinite(n)) continue
+      start = shift(start, -n, a.back.unit)
+    }
+    const date = shift(start, term.offset.amount, term.offset.unit)
+    dates.set(term.id, date)
+    if (term.hideAfter?.some((id) => c.trail.includes(id))) continue
+    out.push({ ...base, date, kind: 'court', nodeId: c.currentNodeId, basisId: term.legalBasisId, title: term.label, explain: term.explain, conditional: term.conditional })
+  }
+  return out
 }
 
 export function daysLeft(date: Date, now = new Date()): number {

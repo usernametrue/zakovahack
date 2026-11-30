@@ -38,6 +38,15 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json') && f !== '
     for (const id of n.legalBasisIds ?? []) basis(id, at)
     if (n.deadline) basis(n.deadline.legalBasisId, `${at} deadline`)
   }
+  const terms = new Set((route.courtTerms ?? []).map((t) => t.id))
+  for (const t of route.courtTerms ?? []) {
+    const at = `court term ${t.id}`
+    basis(t.legalBasisId, at)
+    if (!t.anchor.event && !t.anchor.term) fail(file, `${at}: anchor needs an event or a term`)
+    if (t.anchor.nodeId && !nodes.has(t.anchor.nodeId)) fail(file, `${at}: unknown node "${t.anchor.nodeId}"`)
+    if (t.anchor.term && !terms.has(t.anchor.term)) fail(file, `${at}: unknown term "${t.anchor.term}"`)
+    for (const id of t.hideAfter ?? []) if (!nodes.has(id)) fail(file, `${at}: hideAfter unknown node "${id}"`)
+  }
   if (!failed) console.log(`✓ ${file}: ${route.nodes.length} nodes`)
 }
 process.exit(failed ? 1 : 0)

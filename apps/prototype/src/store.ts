@@ -34,6 +34,8 @@ export const state = reactive({
   user: null as null | { name: L },
   // every case of the signed-in person; the active one is mirrored in case/routeId/sent/ai
   cases: [] as CaseRecord[],
+  // case opened from the landing page: guest mode even when signed in, never saved to the account
+  guest: false,
 })
 
 const readLang = (): Lang => {
@@ -62,7 +64,7 @@ export const route = () => routes[state.routeId]
 
 /** Saves the active case into the cabinet list (only when signed in) */
 function persistActive() {
-  if (!state.user || !state.case) return
+  if (!state.user || !state.case || state.guest) return
   const rec: CaseRecord = { id: state.case.id, routeId: state.routeId, case: state.case, sent: state.sent, ai: state.ai }
   const i = state.cases.findIndex((c) => c.id === rec.id)
   if (i >= 0) state.cases[i] = { ...state.cases[i], ...rec }
@@ -71,7 +73,7 @@ function persistActive() {
 
 // Signed in: every case lives inside the cabinet, so the person never leaves their account
 function showCase() {
-  if (state.user && state.case) {
+  if (state.user && state.case && !state.guest) {
     state.view = 'cabinet'
     state.tab = 'case'
     const h = `#/cabinet/case/${state.case.id}`
@@ -80,13 +82,14 @@ function showCase() {
   window.scrollTo({ top: 0 })
 }
 
-export function open(routeId: string, entryId: string) {
+export function open(routeId: string, entryId: string, guest = false) {
   persistActive()
+  state.guest = guest
   state.routeId = routeId
   state.case = startCase(routes[routeId], entryId)
   state.ai = null
   state.sent = []
-  if (state.user) {
+  if (state.user && !guest) {
     // a new case is added to the cabinet list right away
     persistActive()
     showCase()
@@ -101,6 +104,7 @@ export function openRecord(id: string) {
   persistActive()
   const rec = state.cases.find((c) => c.id === id)
   if (!rec) return
+  state.guest = false
   state.routeId = rec.routeId
   state.case = rec.case
   state.sent = rec.sent
@@ -113,6 +117,7 @@ export function openRecord(id: string) {
 
 export function goHome() {
   persistActive()
+  state.guest = false
   state.view = 'landing'
   state.case = null
   state.ai = null
@@ -122,6 +127,7 @@ export function goHome() {
 
 export function goCabinet(tab: CabTab = 'home') {
   persistActive()
+  state.guest = false
   state.case = null
   state.ai = null
   state.sent = []
@@ -202,13 +208,31 @@ function sampleCases(): CaseRecord[] {
       [{ value: 18 }, 64],
       [{ optionId: 'demand' }, 63],
       [{ optionId: 'submitted' }, 62],
-      [{ optionId: 'paid' }, 51],
+      [{ optionId: 'not' }, 55],
+      [{ optionId: 'submitted' }, 54],
+      [{ optionId: 'silent' }, 38],
+      [{ optionId: 'court' }, 3],
+      [{ optionId: 'submitted' }, 2],
     ],
     64,
   )
+  const insp = salary.events.find((e) => e.nodeId === 'act-inspection' && e.type === 'submitted')!
+  insp.label = { uz: 'Virtual qabulxona orqali yuborildi, DEMO-77310', ru: 'Отправлено через Виртуальную приёмную, DEMO-77310' }
+  const courtSub = salary.events[salary.events.length - 1]
+  courtSub.label = { uz: 'cabinet.sud.uz orqali yuborildi, DEMO-2-5521', ru: 'Отправлено через cabinet.sud.uz, DEMO-2-5521' }
   return [
     { id: alimony.id, routeId: 'alimony', case: alimony, sent: [{ nodeId: 'act-officer', authority: 'MIB.UZ', at: sub.at, ref: 'DEMO-421907' }], ai: null, sample: true },
-    { id: salary.id + '-s', routeId: 'salary', case: { ...salary, id: salary.id + '-s' }, sent: [], ai: null, sample: true },
+    {
+      id: salary.id + '-s',
+      routeId: 'salary',
+      case: { ...salary, id: salary.id + '-s' },
+      sent: [
+        { nodeId: 'act-inspection', authority: 'Virtual qabulxona', at: insp.at, ref: 'DEMO-77310' },
+        { nodeId: 'act-salary-court', authority: 'cabinet.sud.uz', at: courtSub.at, ref: 'DEMO-2-5521' },
+      ],
+      ai: null,
+      sample: true,
+    },
   ]
 }
 
@@ -219,6 +243,8 @@ export function signIn() {
   state.profile = p
   state.user = { name: { uz: 'Dilnoza', ru: 'Дилноза' } }
   state.cases = sampleCases()
+  // a case started before signing in moves into the account
+  state.guest = false
   persistActive()
   goCabinet('home')
 }
@@ -263,6 +289,7 @@ function fromHash() {
   }
   if (a && b && routes[a]?.entries.some((x) => x.id === b)) {
     if (!state.case || state.routeId !== a) {
+      state.guest = true
       state.routeId = a
       state.case = startCase(routes[a], b)
     }

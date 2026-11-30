@@ -64,9 +64,9 @@ function pick(d: Date) {
       >
         <span class="n">{{ c.date.getDate() }}</span>
         <span class="marks">
-          <span v-for="(m, i) in at(c.date).slice(0, 3)" :key="i" class="mk" :class="m.kind" :style="{ '--c': m.color }"></span>
+          <span v-for="(m, i) in at(c.date).slice(0, 3)" :key="i" class="mk" :class="[m.kind, { cond: m.conditional }]" :style="{ '--c': m.color }"></span>
         </span>
-        <span v-if="!compact && at(c.date).length" class="lbl" :class="at(c.date)[0].kind" :style="{ '--c': at(c.date)[0].color }">{{ at(c.date)[0].title[lang] }}</span>
+        <span v-if="!compact && at(c.date).length" class="lbl" :class="[at(c.date)[0].kind, { cond: at(c.date)[0].conditional }]" :style="{ '--c': at(c.date)[0].color }">{{ at(c.date)[0].title[lang] }}</span>
       </button>
     </div>
   </div>
@@ -181,6 +181,14 @@ function pick(d: Date) {
   background: none;
   border: 1.5px dashed var(--c);
 }
+.mk.court {
+  border-radius: 1.5px;
+  background: var(--ink);
+}
+.mk.court.cond {
+  background: none;
+  border: 1.5px dashed var(--ink);
+}
 .lbl {
   font-size: 0.7rem;
   line-height: 1.25;
@@ -200,6 +208,15 @@ function pick(d: Date) {
 .lbl.next {
   border: 1px dashed var(--c);
   background: none;
+  color: var(--ink);
+}
+.lbl.court {
+  background: var(--ink);
+  color: #fff;
+}
+.lbl.court.cond {
+  background: none;
+  border: 1px dashed var(--ink);
   color: var(--ink);
 }
 .has.day:not(.out) {

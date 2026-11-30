@@ -415,6 +415,60 @@
       "article": "Nizom 6, 12, 17",
       "lexUrl": "https://lex.uz/docs/6141398",
       "checkedAt": "2026-11-30"
+    },
+    "gk-150": {
+      "act": {
+        "uz": "Fuqarolik kodeksi",
+        "ru": "Гражданский кодекс"
+      },
+      "article": "150, 154",
+      "lexUrl": "https://lex.uz/docs/111181",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-177": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "170, 177",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-181": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "180, 181",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-202": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "202",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-207": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "207",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
+    },
+    "gpk-385-1": {
+      "act": {
+        "uz": "Fuqarolik protsessual kodeksi",
+        "ru": "Гражданский процессуальный кодекс"
+      },
+      "article": "385¹",
+      "lexUrl": "https://lex.uz/docs/3517334",
+      "checkedAt": "2026-11-30"
     }
   },
   "nodes": [
@@ -1412,8 +1466,8 @@
         "ru": "Ждём решения суда"
       },
       "body": {
-        "uz": "Buyruq tartibida ish odatda kamida 16 kun davom etadi. Holatni cabinet.sud.uz da kuzating.",
-        "ru": "В приказном порядке дело занимает обычно не меньше 16 дней. Статус - на cabinet.sud.uz."
+        "uz": "Sud buyrugʻi uch kun ichida chiqariladi, keyin qarzdorda eʼtiroz uchun oʻn kun bor. Barcha sanalar kalendarda. Holatni cabinet.sud.uz da kuzating.",
+        "ru": "Приказ выдаётся в течение трёх дней, затем у должника десять дней на возражения. Все даты - в календаре. Статус - на cabinet.sud.uz."
       },
       "options": [
         {
@@ -1587,6 +1641,140 @@
           },
           "to": "q-has-doc"
         }
+      ]
+    }
+  ],
+  "courtTerms": [
+    {
+      "id": "limitation",
+      "label": {
+        "uz": "Neustoyka boʻyicha daʼvo muddati tugaydi",
+        "ru": "Истекает исковая давность по неустойке"
+      },
+      "explain": {
+        "uz": "Aliment kechiktirilgani uchun neustoykani sud orqali umumiy daʼvo muddati - uch yil ichida undirish mumkin. Muddat har bir toʻlanmagan toʻlov uchun alohida, buzilish haqida bilgan kundan hisoblanadi. Bu yerda javobingizdagi eng birinchi toʻlanmagan toʻlov boʻyicha muddat koʻrsatilgan.",
+        "ru": "Неустойку за просрочку алиментов можно взыскать через суд в пределах общего срока исковой давности - три года. Срок считается отдельно по каждому пропущенному платежу, со дня, когда вы узнали о нарушении. Здесь показан срок по первому пропущенному платежу из вашего ответа."
+      },
+      "legalBasisId": "gk-150",
+      "anchor": {
+        "event": "answered",
+        "nodeId": "q-months",
+        "back": {
+          "field": "monthsUnpaid",
+          "unit": "month"
+        }
+      },
+      "offset": {
+        "amount": 3,
+        "unit": "year"
+      }
+    },
+    {
+      "id": "order-issue",
+      "label": {
+        "uz": "Sud buyrugʻini chiqaradi",
+        "ru": "Суд выдаёт судебный приказ"
+      },
+      "explain": {
+        "uz": "Sud buyrugʻi majlissiz, ariza kelgan kundan boshlab uch kun ichida chiqariladi. Nusxasi darhol qarzdorga yuboriladi. Aliment toʻgʻrisidagi buyruq darhol ijro etiladi.",
+        "ru": "Судебный приказ выдаётся без заседания, в течение трёх дней со дня поступления заявления. Копию сразу направляют должнику. Приказ об алиментах подлежит немедленному исполнению."
+      },
+      "legalBasisId": "gpk-177",
+      "anchor": {
+        "event": "submitted",
+        "nodeId": "act-court-order"
+      },
+      "offset": {
+        "amount": 3,
+        "unit": "day"
+      }
+    },
+    {
+      "id": "order-objection",
+      "label": {
+        "uz": "Qarzdor eʼtirozi uchun oxirgi kun",
+        "ru": "Последний день для возражений должника"
+      },
+      "explain": {
+        "uz": "Qarzdor buyruq nusxasini olgan kundan boshlab oʻn kun ichida eʼtiroz bildirishi mumkin, shuning uchun sana taxminiy. Eʼtiroz boʻlmasa, buyruq qonuniy kuchga kiradi. Aliment boʻyicha buyruqni bu muddatni kutmasdan Majburiy ijro byurosiga berish mumkin.",
+        "ru": "Должник может возразить в течение десяти дней со дня получения копии приказа, поэтому дата примерная. Если возражений нет, приказ вступает в силу. Приказ об алиментах можно передать в Бюро принудительного исполнения, не дожидаясь этого срока."
+      },
+      "legalBasisId": "gpk-181",
+      "anchor": {
+        "term": "order-issue"
+      },
+      "offset": {
+        "amount": 10,
+        "unit": "day"
+      }
+    },
+    {
+      "id": "claim-prep",
+      "conditional": true,
+      "label": {
+        "uz": "Eʼtiroz boʻlsa - ishni sudga tayyorlash",
+        "ru": "Если возразит - подготовка дела"
+      },
+      "explain": {
+        "uz": "Agar qarzdor eʼtiroz bildirsa, sud buyruqni bekor qiladi va talab daʼvo tartibida koʻriladi. Ishni sud muhokamasiga tayyorlash daʼvo qabul qilingan kundan boshlab oʻn kundan oshmaydi. Sana daʼvo darhol berilgan deb hisoblangan.",
+        "ru": "Если должник возразит, суд отменит приказ, и требование рассматривается в исковом порядке. Подготовка дела к разбирательству занимает не больше десяти дней со дня принятия заявления. Дата рассчитана так, как если бы иск подали сразу."
+      },
+      "legalBasisId": "gpk-202",
+      "anchor": {
+        "term": "order-objection"
+      },
+      "offset": {
+        "amount": 10,
+        "unit": "day"
+      },
+      "hideAfter": [
+        "act-bpi-accept"
+      ]
+    },
+    {
+      "id": "claim-decision",
+      "conditional": true,
+      "label": {
+        "uz": "Eʼtiroz boʻlsa - sud qarori",
+        "ru": "Если возразит - решение суда"
+      },
+      "explain": {
+        "uz": "Ish tayyorgarlik tugaganidan keyin bir oydan kechiktirmay koʻriladi va hal qilinadi.",
+        "ru": "Дело рассматривается и разрешается не позднее одного месяца после окончания подготовки."
+      },
+      "legalBasisId": "gpk-207",
+      "anchor": {
+        "term": "claim-prep"
+      },
+      "offset": {
+        "amount": 1,
+        "unit": "month"
+      },
+      "hideAfter": [
+        "act-bpi-accept"
+      ]
+    },
+    {
+      "id": "appeal",
+      "conditional": true,
+      "label": {
+        "uz": "Apellyatsiya muddati, keyin qaror kuchga kiradi",
+        "ru": "Срок апелляции, затем решение вступает в силу"
+      },
+      "explain": {
+        "uz": "Qarorga u qabul qilingan kundan boshlab bir oy ichida apellyatsiya shikoyati berish mumkin. Shikoyat boʻlmasa, qaror qonuniy kuchga kiradi va ijroga yuboriladi.",
+        "ru": "На решение можно подать апелляционную жалобу в течение одного месяца со дня его принятия. Если жалобы нет, решение вступает в законную силу и передаётся на исполнение."
+      },
+      "legalBasisId": "gpk-385-1",
+      "anchor": {
+        "term": "claim-decision"
+      },
+      "offset": {
+        "amount": 1,
+        "unit": "month"
+      },
+      "hideAfter": [
+        "act-bpi-accept"
       ]
     }
   ]

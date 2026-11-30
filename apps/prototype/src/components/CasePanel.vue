@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { computeVars, formatSum, getNode, t, type Case, type Lang, type Route } from '@huquqim/engine'
 import { ui } from '../i18n'
-import { shortDate } from '../format'
+import { shortDate, fullDate } from '../format'
 import { state } from '../store'
+import { milestones, daysLeft } from '../deadlines'
 
 const props = defineProps<{ route: Route; c: Case; lang: Lang }>()
 const vars = computed(() => computeVars(props.route, props.c))
@@ -18,6 +19,12 @@ const sums = computed(() => {
   if (v.total && v.compensation) rows.push({ k: L('Jami', 'Всего'), v: formatSum(v.total, props.lang) })
   return rows
 })
+// court and limitation terms of this case, the same dates the cabinet calendar shows
+const court = computed(() =>
+  milestones(props.route, props.c)
+    .filter((m) => m.kind === 'court' && daysLeft(m.date, m.clock) >= 0)
+    .map((m) => ({ m, when: m.date.getFullYear() === new Date(props.c.clock).getFullYear() ? shortDate(m.date) : fullDate(m.date) })),
+)
 const events = computed(() => props.c.events.filter((e) => e.type !== 'started').slice().reverse())
 const fmt = (iso: string) => shortDate(new Date(iso))
 // number answers show the value next to the question
@@ -58,6 +65,13 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
         <dd>{{ r.v }}</dd>
       </div>
     </dl>
+    <div v-if="court.length" class="court">
+      <p class="h-small">{{ lang === 'uz' ? 'Sud va daʼvo muddatlari' : 'Судебные сроки и давность' }}</p>
+      <p v-for="x in court" :key="x.m.title.ru" class="court-row" :class="{ cond: x.m.conditional }">
+        <span class="cd">{{ x.when }}</span>
+        <span>{{ x.m.title[lang] }}</span>
+      </p>
+    </div>
     <p class="h">{{ ui('history', lang) }}</p>
     <ol v-if="events.length" class="events">
       <li v-for="(e, i) in events" :key="i" :class="`e-${e.type}`">
@@ -159,6 +173,27 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
   display: block;
   font-size: 0.72rem;
   color: var(--ink-faint);
+}
+.court {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.court-row {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.5rem;
+  margin: 0.3rem 0 0;
+  line-height: 1.35;
+}
+.court-row .cd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.court-row.cond {
+  color: var(--ink-soft);
+}
+.court-row.cond .cd {
+  font-weight: 500;
 }
 .h-small {
   font-size: 0.78rem;

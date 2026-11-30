@@ -89,6 +89,43 @@
         }
       }
     },
-    "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/node" } }
+    "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/node" } },
+    "courtTerms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "explain", "legalBasisId", "anchor", "offset"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "$ref": "#/definitions/L" },
+          "explain": { "$ref": "#/definitions/L" },
+          "legalBasisId": { "type": "string" },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "event": { "type": "string" },
+              "nodeId": { "type": "string" },
+              "term": { "type": "string" },
+              "back": {
+                "type": "object",
+                "required": ["field", "unit"],
+                "properties": { "field": { "type": "string" }, "unit": { "enum": ["day", "month"] } },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "offset": {
+            "type": "object",
+            "required": ["amount", "unit"],
+            "properties": { "amount": { "type": "number", "minimum": 0 }, "unit": { "enum": ["day", "workday", "month", "year"] } },
+            "additionalProperties": false
+          },
+          "hideAfter": { "type": "array", "items": { "type": "string" } },
+          "conditional": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    }
   }
 }

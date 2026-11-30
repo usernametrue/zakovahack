@@ -107,7 +107,7 @@ onBeforeUnmount(() => io?.disconnect())
               <button
                 class="ticket"
                 :style="{ '--c': tk.route.color }"
-                @click="open(tk.route.id, tk.entry.id)"
+                @click="open(tk.route.id, tk.entry.id, true)"
                 @mouseenter="focus = tk.route.id"
                 @mouseleave="focus = null"
                 @focus="focus = tk.route.id"
@@ -171,7 +171,7 @@ onBeforeUnmount(() => io?.disconnect())
         <div class="doc-copy">
           <h2>{{ ui('docTitle', lang) }}</h2>
           <p class="sub">{{ ui('docLead', lang) }}</p>
-          <button class="btn" @click="open('alimony', 'not-paying')">{{ t(routes.alimony.entries[0].title, lang) }}</button>
+          <button class="btn" @click="open('alimony', 'not-paying', true)">{{ t(routes.alimony.entries[0].title, lang) }}</button>
         </div>
         <div class="doc-stack">
           <div class="under" aria-hidden="true"></div>
@@ -197,7 +197,7 @@ onBeforeUnmount(() => io?.disconnect())
         <p class="sub narrow">{{ ui('linesLead', lang) }}</p>
         <ul class="line-list">
           <li v-for="r in Object.values(routes)" :key="r.id">
-            <button class="line-row" :style="{ '--c': r.color }" @click="open(r.id, r.entries[0].id)">
+            <button class="line-row" :style="{ '--c': r.color }" @click="open(r.id, r.entries[0].id, true)">
               <span class="lr-name">{{ t(r.title, lang) }}</span>
               <svg class="lr-track" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
                 <line x1="8" y1="12" :x2="r.id === 'salary' ? 300 : 392" y2="12" class="solid" />

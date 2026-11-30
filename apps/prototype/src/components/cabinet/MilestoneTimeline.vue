@@ -1,24 +1,27 @@
 <script setup lang="ts">
 import type { Lang } from '@huquqim/engine'
 import { daysLeft, type Milestone } from '../../deadlines'
-import { shortDate } from '../../format'
+import { shortDate, fullDate } from '../../format'
 defineProps<{ items: Milestone[]; lang: Lang }>()
 const kindLabel: Record<string, { uz: string; ru: string }> = {
   done: { uz: 'Bajarildi', ru: 'Сделано' },
   due: { uz: 'Muddat', ru: 'Срок' },
   reminder: { uz: 'Eslatma', ru: 'Напоминание' },
   next: { uz: 'Keyingi bosqich', ru: 'Следующая ступень' },
+  court: { uz: 'Sud muddati', ru: 'Судебный срок' },
 }
+// far-off terms (limitation periods) need the year
+const when = (d: Date) => (d.getFullYear() === new Date().getFullYear() ? shortDate(d) : fullDate(d))
 </script>
 
 <template>
   <ol class="tl">
-    <li v-for="(m, i) in items" :key="i" :class="m.kind" :style="{ '--c': m.color, animationDelay: `${i * 0.08}s` }">
+    <li v-for="(m, i) in items" :key="i" :class="[m.kind, { cond: m.conditional }]" :style="{ '--c': m.color, animationDelay: `${i * 0.08}s` }">
       <span class="dot" aria-hidden="true">
         <svg v-if="m.kind === 'done'" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
       </span>
       <span class="when">
-        <b>{{ shortDate(m.date) }}</b>
+        <b>{{ when(m.date) }}</b>
         <small v-if="m.kind !== 'done'">{{ daysLeft(m.date, m.clock) > 0 ? `${daysLeft(m.date, m.clock)} ${lang === 'uz' ? 'kundan keyin' : 'дн.'}` : daysLeft(m.date, m.clock) === 0 ? (lang === 'uz' ? 'bugun' : 'сегодня') : lang === 'uz' ? 'oʻtdi' : 'прошёл' }}</small>
       </span>
       <span class="what">
@@ -101,6 +104,18 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
 .next .dot {
   border-style: dashed;
   border-color: var(--ink-faint);
+}
+.court .dot {
+  border-radius: 4px;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.court.cond .dot {
+  background: var(--sheet);
+  border-style: dashed;
+}
+.court.cond .what {
+  color: var(--ink-soft);
 }
 .when {
   display: grid;

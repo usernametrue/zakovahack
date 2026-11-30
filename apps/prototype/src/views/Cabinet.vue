@@ -25,7 +25,8 @@ const summaries = computed(() =>
     const route = routes[rec.routeId]
     const node = getNode(route, rec.case.currentNodeId)
     const ms = milestones(route, rec.case)
-    const due = ms.find((m) => m.kind === 'due')
+    // the legal deadline of the current step, or the nearest court term when the case waits for the court
+    const due = ms.find((m) => m.kind === 'due') ?? ms.find((m) => m.kind === 'court' && !m.conditional && daysLeft(m.date, m.clock) >= 0)
     const entry = route.entries.find((e) => e.id === rec.case.answers.entry)
     const station = route.stations.findIndex((s) => s.id === node.station)
     const started = rec.case.events[0]?.at
@@ -76,6 +77,7 @@ const explain = (m: Milestone) => {
     s,
     step: node && s ? t(node.title, lang.value, docVars(s.rec)) : '',
     basis: basis ? { text: `${t(basis.act, lang.value)}, ${basis.article}`, url: basis.lexUrl } : null,
+    why: m.explain ? m.explain[lang.value] : ui(('calWhy_' + m.kind) as 'calWhy_due', lang.value),
     rel: d === 0 ? ui('calToday', lang.value) : d > 0 ? `${d} ${ui('calLeft', lang.value)}` : `${-d} ${ui('calPast', lang.value)}`,
   }
 }
@@ -204,7 +206,7 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
         <aside class="soon">
           <h3>{{ ui('cabSoon', lang) }}</h3>
           <ul>
-            <li v-for="(m, i) in upcoming.slice(0, 4)" :key="i" :class="m.kind" :style="{ '--c': m.color }">
+            <li v-for="(m, i) in upcoming.slice(0, 5)" :key="i" :class="[m.kind, { cond: m.conditional }]" :style="{ '--c': m.color }">
               <button class="soon-btn" @click="showDay(m.date)">
                 <span class="d"><b>{{ m.date.getDate() }}</b>{{ shortDate(m.date).slice(3) }}</span>
                 <span>{{ m.title[lang] }}<small>{{ daysLeft(m.date, m.clock) }} {{ ui('daysLeft', lang) }}</small></span>
@@ -262,6 +264,8 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           <span><i class="lg due"></i>{{ lang === 'uz' ? 'Qonuniy muddat' : 'Срок по закону' }}</span>
           <span><i class="lg reminder"></i>{{ lang === 'uz' ? 'Eslatma' : 'Напоминание' }}</span>
           <span><i class="lg next"></i>{{ lang === 'uz' ? 'Javob kelmasa' : 'Если не ответят' }}</span>
+          <span><i class="lg court"></i>{{ ui('calKind_court', lang) }}</span>
+          <span><i class="lg court cond"></i>{{ lang === 'uz' ? 'Sud, agar eʼtiroz boʻlsa' : 'Суд, если будет возражение' }}</span>
         </div>
         <div class="cal-grid">
           <CalendarMonth :items="allMs" :lang="lang" :start="pickedDay" :initial="pickedDay" @pick="pickedDay = $event" />
@@ -272,14 +276,14 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
               <p class="hint">{{ ui('calHint', lang) }}</p>
             </template>
             <ul v-else class="evs">
-              <li v-for="(m, i) in dayItems" :key="i" class="ev" :class="m.kind" :style="{ '--c': m.color }">
+              <li v-for="(m, i) in dayItems" :key="i" class="ev" :class="[m.kind, { cond: m.conditional }]" :style="{ '--c': m.color }">
                 <template v-for="x in [explain(m)]" :key="'x'">
                   <div class="ev-head">
-                    <span class="kind"><i class="lg" :class="m.kind"></i>{{ ui(('calKind_' + m.kind) as 'calKind_due', lang) }}</span>
+                    <span class="kind"><i class="lg" :class="[m.kind, { cond: m.conditional }]"></i>{{ ui(('calKind_' + m.kind) as 'calKind_due', lang) }}<em v-if="m.conditional" class="cond-tag">{{ ui('calCond', lang) }}</em></span>
                     <span class="rel">{{ x.rel }}</span>
                   </div>
                   <b class="ev-title">{{ m.title[lang] }}</b>
-                  <p class="why">{{ ui(('calWhy_' + m.kind) as 'calWhy_due', lang) }}</p>
+                  <p class="why">{{ x.why }}</p>
                   <dl class="ev-meta">
                     <div v-if="x.s"><dt>{{ ui('tab_case', lang) }}</dt><dd>{{ caseTitle(x.s) }}<small>{{ t(x.s.route.title, lang) }}</small></dd></div>
                     <div v-if="x.step"><dt>{{ ui('calStep', lang) }}</dt><dd>{{ x.step }}</dd></div>
@@ -696,6 +700,22 @@ h3 {
 .soon .next .d {
   border-style: dashed;
 }
+.soon .court .d {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #c6ccd8;
+}
+.soon .court .d b {
+  color: #fff;
+}
+.soon .court.cond .d {
+  background: none;
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+.soon .court.cond .d b {
+  color: var(--ink);
+}
 .link {
   margin-top: 0.8rem;
   border: 0;
@@ -847,6 +867,14 @@ h3 {
 }
 .lg.next {
   border: 1.5px dashed var(--alimony);
+}
+.lg.court {
+  border-radius: 2px;
+  background: var(--ink);
+}
+.lg.court.cond {
+  background: none;
+  border: 1.5px dashed var(--ink);
 }
 .cal-grid {
   display: grid;
@@ -1079,8 +1107,20 @@ h3 {
   background: var(--paper);
   animation: ev-in 0.35s var(--ease) both;
 }
-.day-panel li.ev.next {
+.day-panel li.ev.next,
+.day-panel li.ev.cond {
   border-left-style: dashed;
+}
+.day-panel li.ev.court {
+  border-left-color: var(--ink);
+}
+.cond-tag {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px dashed var(--rule);
+  border-radius: 999px;
+  font-style: normal;
+  font-weight: 500;
 }
 @keyframes ev-in {
   from {

@@ -95,6 +95,31 @@ export interface LegalBasis {
   checkedAt: string
 }
 
+/**
+ * Court and limitation term of a case: counted from an event of the case, from an answer
+ * (e.g. months unpaid) or from another term, shown in the cabinet calendar.
+ */
+export interface CourtTerm {
+  id: string
+  label: L
+  explain: L
+  legalBasisId: string
+  anchor: {
+    // first event of this type (optionally at this node) starts the count
+    event?: CaseEventType
+    nodeId?: string
+    // or the date of another term
+    term?: string
+    // move the start back by an answered number, e.g. months of non-payment
+    back?: { field: string; unit: 'day' | 'month' }
+  }
+  offset: { amount: number; unit: 'day' | 'workday' | 'month' | 'year' }
+  // the term stops mattering once the case reaches one of these steps
+  hideAfter?: string[]
+  // applies only if something happens (e.g. the debtor objects)
+  conditional?: boolean
+}
+
 export interface Route {
   id: string
   version: string
@@ -109,6 +134,7 @@ export interface Route {
   authorities: Record<string, Authority>
   documents: Record<string, DocumentTemplate>
   legalBasis: Record<string, LegalBasis>
+  courtTerms?: CourtTerm[]
   nodes: RouteNode[]
 }
 

@@ -173,6 +173,8 @@ const dict = {
   calKind_due: { uz: 'Qonuniy muddat', ru: 'Срок по закону' },
   calKind_reminder: { uz: 'Eslatma', ru: 'Напоминание' },
   calKind_next: { uz: 'Javob kelmasa', ru: 'Если не ответят' },
+  calKind_court: { uz: 'Sud muddati', ru: 'Судебный срок' },
+  calCond: { uz: 'Shart bilan', ru: 'При условии' },
   calWhy_done: { uz: 'Shu kuni qilingan qadam. U ish tarixida saqlangan, hujjat esa «Hujjatlar» boʻlimida.', ru: 'Шаг, сделанный в этот день. Он сохранён в истории дела, документ - в разделе «Документы».' },
   calWhy_due: { uz: 'Shu kuni qonun bergan muddat tugaydi. Javob kelsa, uni ishda belgilang. Kelmasa, keyingi qadam va uning hujjati tayyor boʻladi.', ru: 'В этот день истекает срок, установленный законом. Если ответ придёт, отметьте его в деле. Если нет, следующий шаг и документ к нему будут готовы.' },
   calWhy_reminder: { uz: 'Muddat tugashidan 2 kun oldin eslatamiz, shunda javobni tekshirish va keyingi qadamga tayyorlanish uchun vaqt qoladi.', ru: 'Напомним за 2 дня до конца срока, чтобы осталось время проверить ответ и подготовиться к следующему шагу.' },
