@@ -58,7 +58,7 @@ const route = computed(() => (result.value ? routes[result.value.routeId] : null
       <div v-if="phase === 'thinking'" class="scan" aria-hidden="true"></div>
       <button class="go" :disabled="phase === 'thinking'" @click="run">
         <span>{{ phase === 'thinking' ? ui('aiThinking', lang) : ui('aiRun', lang) }}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
       </button>
     </div>
     <p v-if="err" id="ai-err" class="err">{{ err }}</p>
@@ -136,10 +136,19 @@ textarea {
 .go svg {
   width: 16px;
   height: 16px;
-  fill: var(--paper);
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .thinking .go svg {
-  animation: spin 1.2s linear infinite;
+  animation: nudge 0.8s ease-in-out infinite alternate;
+}
+@keyframes nudge {
+  to {
+    transform: translateX(4px);
+  }
 }
 @keyframes spin {
   to {
@@ -225,18 +234,17 @@ textarea {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.2rem 1.2rem;
 }
 .facts li {
-  display: inline-flex;
-  gap: 0.4rem;
-  align-items: baseline;
-  padding: 0.25rem 0.65rem;
-  border-radius: 8px;
-  background: rgba(31, 138, 112, 0.1);
-  font-size: 0.84rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 0.88rem;
   animation: rise 0.35s var(--ease) both;
 }
 .facts .k {
@@ -244,15 +252,10 @@ textarea {
 }
 .facts .v {
   font-weight: 650;
-  color: #145c4b;
-}
-.facts li.miss {
-  background: none;
-  border: 1px dashed var(--ink-faint);
 }
 .facts li.miss .v {
-  color: var(--ink-soft);
-  font-weight: 500;
+  color: var(--ink-faint);
+  font-weight: 400;
 }
 .res .btn {
   justify-self: start;

@@ -1,14 +1,17 @@
 <script setup lang="ts">
 // Animated girih: star-and-cross strapwork, the eight-pointed pattern of Bukhara and Samarkand tilework.
-// Stars draw themselves from the centre outwards, then the whole lattice drifts by one cell in a loop
-// (the pattern is periodic, so the loop is seamless).
+// Smoothness: the drift moves an HTML layer with translate3d (compositor only, no SVG relayout),
+// the SVG is drawn at its real pixel size so one loop equals exactly one cell and never jumps.
+// Dynamics: stars draw in from the centre, then coloured stars light up in waves across the field
+// and a soft light passes over the pattern.
 import { computed } from 'vue'
 
-const props = withDefaults(defineProps<{ cols?: number; rows?: number; cell?: number; accent?: string }>(), {
-  cols: 9,
+const props = withDefaults(defineProps<{ cols?: number; rows?: number; cell?: number; accent?: string; speed?: number }>(), {
+  cols: 10,
   rows: 12,
-  cell: 96,
+  cell: 88,
   accent: 'var(--alimony)',
+  speed: 22,
 })
 
 function star(cx: number, cy: number, R: number, rot = 0) {
@@ -17,88 +20,106 @@ function star(cx: number, cy: number, R: number, rot = 0) {
   for (let i = 0; i < 16; i++) {
     const a = rot + (i * Math.PI) / 8 - Math.PI / 2
     const rad = i % 2 === 0 ? R : r
-    pts.push(`${(cx + Math.cos(a) * rad).toFixed(2)},${(cy + Math.sin(a) * rad).toFixed(2)}`)
+    pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`)
   }
   return `M${pts.join('L')}Z`
 }
 
+// one extra row and column so the loop never shows an empty edge
+const W = computed(() => (props.cols + 1) * props.cell)
+const H = computed(() => (props.rows + 1) * props.cell)
+
 const stars = computed(() => {
   const s = props.cell
-  const out: { d: string; inner: string; delay: number; lit: boolean }[] = []
+  const out: { d: string; inner: string; draw: number; wave: number; lit: boolean }[] = []
   const mx = (props.cols * s) / 2
   const my = (props.rows * s) / 2
-  for (let j = -1; j <= props.rows + 1; j++) {
-    for (let i = -1; i <= props.cols + 1; i++) {
+  for (let j = 0; j <= props.rows + 1; j++) {
+    for (let i = 0; i <= props.cols + 1; i++) {
       const x = i * s
       const y = j * s
-      const dist = Math.hypot(x - mx, y - my) / s
       out.push({
         d: star(x, y, s / 2),
         inner: star(x, y, s * 0.2, Math.PI / 8),
-        delay: dist * 0.09,
-        lit: (i * 7 + j * 3) % 11 === 0,
+        draw: (Math.hypot(x - mx, y - my) / s) * 0.07,
+        wave: (i + j) * 0.18,
+        lit: (i + 2 * j) % 5 === 0,
       })
     }
   }
   return out
 })
-const w = computed(() => props.cols * props.cell)
-const h = computed(() => props.rows * props.cell)
 </script>
 
 <template>
-  <svg class="girih" :viewBox="`0 0 ${w} ${h}`" preserveAspectRatio="xMidYMid slice" aria-hidden="true" :style="{ '--cell': `${cell}px`, '--accent': accent }">
-    <g class="drift">
-      <g v-for="(st, k) in stars" :key="k" class="st" :style="{ animationDelay: `${st.delay}s` }">
-        <path :d="st.d" class="band" pathLength="1" :style="{ animationDelay: `${st.delay}s` }" />
-        <path :d="st.d" class="gap" pathLength="1" :style="{ animationDelay: `${st.delay}s` }" />
-        <path :d="st.inner" class="inner" :class="{ lit: st.lit }" :style="{ animationDelay: `${st.delay + 0.6}s` }" />
-      </g>
-    </g>
-  </svg>
+  <div class="girih" aria-hidden="true" :style="{ '--cell': `${cell}px`, '--accent': accent, '--speed': `${speed}s` }">
+    <div class="drift">
+      <svg :width="W + cell" :height="H + cell" :viewBox="`0 0 ${W + cell} ${H + cell}`">
+        <g v-for="(st, k) in stars" :key="k">
+          <path :d="st.d" class="band" pathLength="1" :style="{ animationDelay: `${st.draw}s` }" />
+          <path :d="st.d" class="gap" :style="{ animationDelay: `${st.draw + 0.5}s` }" />
+          <path :d="st.inner" class="inner" :class="{ lit: st.lit }" :style="{ animationDelay: `${st.draw + 0.6}s, ${2.4 + st.wave}s` }" />
+        </g>
+      </svg>
+    </div>
+    <div class="light"></div>
+  </div>
 </template>
 
 <style scoped>
 .girih {
-  display: block;
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: 100%;
+  contain: strict;
 }
 .drift {
-  animation: drift 48s linear 2.5s infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  animation: drift var(--speed) linear 1.8s infinite;
+}
+.drift svg {
+  display: block;
 }
 @keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    translate: calc(var(--cell) * -1) calc(var(--cell) * -1);
+    transform: translate3d(calc(var(--cell) * -1), calc(var(--cell) * -1), 0);
   }
 }
-.band,
-.gap {
+.band {
   fill: none;
+  stroke: #3d4a6b;
+  stroke-width: 9;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.band {
-  stroke: #3d4a6b;
-  stroke-width: 9;
+  animation: draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .gap {
+  fill: none;
   stroke: var(--ink);
   stroke-width: 4.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: fade 0.6s ease forwards;
 }
 .inner {
-  fill: rgba(242, 243, 238, 0.05);
+  fill: rgba(242, 243, 238, 0.04);
   stroke: #56638a;
   stroke-width: 1.5;
   opacity: 0;
-  animation: fade 0.8s ease forwards;
+  animation: fade 0.7s ease forwards;
 }
 .inner.lit {
   fill: var(--accent);
   stroke: var(--accent);
-  animation: fade 0.8s ease forwards, glow 3.2s ease-in-out 3s infinite alternate;
+  animation: fade 0.7s ease forwards, wave 4.8s ease-in-out infinite;
 }
 @keyframes draw {
   to {
@@ -110,24 +131,45 @@ const h = computed(() => props.rows * props.cell)
     opacity: 1;
   }
 }
-@keyframes glow {
-  from {
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  45% {
     opacity: 1;
   }
+}
+.light {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at center, rgba(242, 243, 238, 0.13), rgba(242, 243, 238, 0) 22%);
+  will-change: transform;
+  animation: sweep 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes sweep {
+  from {
+    transform: translate3d(-22%, 18%, 0);
+  }
   to {
-    opacity: 0.25;
+    transform: translate3d(22%, -18%, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .drift {
+  .drift,
+  .light,
+  .inner.lit {
     animation: none;
   }
-  .band,
-  .gap {
+  .band {
     stroke-dashoffset: 0;
+    animation: none;
   }
+  .gap,
   .inner {
     opacity: 1;
+    animation: none;
   }
 }
 </style>

@@ -91,7 +91,7 @@ const docVars = (rec: CaseRecord) => textVars(routes[rec.routeId], rec.case)
 const docFills = (rec: CaseRecord) => fillValues(state.profile, routes[rec.routeId], rec.case, lang.value)
 const debtor = computed(() => state.profile.debtor?.[lang.value])
 const caseTitle = (s: { route: (typeof summaries.value)[number]['route']; entry?: { title: { uz: string; ru: string } } }) => (s.entry ? t(s.entry.title, lang.value) : t(s.route.title, lang.value))
-const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.title, lang.value) : ui('cabClosed', lang.value))
+const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.title, lang.value, docVars(s.rec)) : ui('cabClosed', lang.value))
 </script>
 
 <template>
@@ -140,6 +140,13 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
 
       <!-- HOME -->
       <section v-if="state.tab === 'home'" class="home">
+        <article class="newcase">
+          <div>
+            <h3>{{ ui('cabNew', lang) }}</h3>
+            <p class="nc-sub">{{ ui('cabNewSub', lang) }}</p>
+          </div>
+          <AiBox :lang="lang" class="ai-in" />
+        </article>
         <article v-if="current" class="current" :style="{ '--c': current.route.color }">
           <div class="cur-head">
             <span class="chip"><span class="sw"></span>{{ t(current.route.title, lang) }}</span>
@@ -177,10 +184,6 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           <MilestoneTimeline :items="current.ms" :lang="lang" />
         </article>
 
-        <article class="newcase">
-          <h3>{{ ui('cabNew', lang) }}</h3>
-          <AiBox :lang="lang" class="ai-in" />
-        </article>
       </section>
 
       <!-- CASES -->
@@ -198,7 +201,8 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           </span>
           <span class="cr-due">
             <template v-if="s.due"><b>{{ daysLeft(s.due.date, s.due.clock) }}</b> {{ ui('daysLeft', lang) }}</template>
-            <span v-else class="pill">{{ ui('cabClosed', lang) }}</span>
+            <span v-else-if="!s.active" class="pill">{{ ui('cabClosed', lang) }}</span>
+            <span v-else class="pill go-on">{{ ui('next', lang) }}</span>
           </span>
         </button>
       </section>
@@ -625,8 +629,31 @@ h3 {
   text-decoration: underline;
   cursor: pointer;
 }
+.newcase {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.newcase h3 {
+  font-size: var(--step-1);
+  margin: 0.2rem 0 0.4rem;
+}
+.nc-sub {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
 .ai-in {
   margin-top: 0;
+}
+.ai-in :deep(.ai-label) {
+  display: none;
+}
+@media (max-width: 900px) {
+  .newcase {
+    grid-template-columns: 1fr;
+  }
 }
 .cases {
   display: grid;
@@ -697,6 +724,11 @@ h3 {
   color: var(--c);
   display: block;
   line-height: 1;
+}
+.pill.go-on {
+  border-color: var(--c);
+  color: var(--c);
+  font-weight: 650;
 }
 .pill {
   border: 1px solid var(--rule);

@@ -9,8 +9,8 @@ import Guilloche from '../components/Guilloche.vue'
 import DocSheet from '../components/DocSheet.vue'
 import TopBar from '../components/TopBar.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import AiBox from '../components/AiBox.vue'
 import Compare from '../components/Compare.vue'
+import { goCabinet, state as st } from '../store'
 import IntegrationHub from '../components/IntegrationHub.vue'
 
 const lang = computed(() => state.lang)
@@ -91,8 +91,17 @@ onBeforeUnmount(() => io?.disconnect())
         <div class="hero-copy">
           <h1>{{ ui('heroTitle', lang) }}</h1>
           <p class="lead">{{ ui('heroLead', lang) }}</p>
-          <AiBox :lang="lang" @focus-line="focus = $event" />
-          <p class="pick" id="pick">{{ ui('aiOr', lang) }}</p>
+          <div class="enter-block">
+            <button class="enter-big" @click="goCabinet()">
+              <span class="eb-mark" aria-hidden="true">ID</span>
+              <span class="eb-text">
+                <b>{{ st.user ? ui('cabinet', lang) : ui('loginOneId', lang) }}</b>
+                <small>{{ ui('heroEnterSub', lang) }}</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+          <p class="pick" id="pick">{{ ui('heroTry', lang) }}</p>
           <ul class="tickets" aria-labelledby="pick">
             <li v-for="tk in tickets" :key="tk.entry.id">
               <button
@@ -267,8 +276,67 @@ h1 {
   color: var(--ink-soft);
   max-width: 34ch;
 }
+.enter-block {
+  margin-top: 2rem;
+}
+.enter-big {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem 0.9rem 0.9rem;
+  border: 0;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.enter-big:hover {
+  background: #26314f;
+}
+.eb-mark {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.04em;
+}
+.eb-text {
+  display: grid;
+  gap: 0.15rem;
+  flex: 1;
+}
+.eb-text b {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.eb-text small {
+  color: #b9c0cf;
+  font-size: 0.88rem;
+}
+.enter-big svg {
+  width: 26px;
+  fill: none;
+  stroke: var(--alimony);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease);
+}
+.enter-big:hover svg {
+  transform: translateX(4px);
+}
 .pick {
-  margin-top: 1.6rem;
+  margin-top: 2rem;
   color: var(--ink-soft);
   font-weight: 600;
 }

@@ -19,7 +19,7 @@ const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behav
         <a href="#people" @click.prevent="jump('people')">{{ ui('navPeople', state.lang) }}</a>
       </nav>
       <LangSwitch />
-      <button class="btn small enter" @click="goCabinet()">{{ state.user ? ui('cabinet', state.lang) : ui('signIn', state.lang) }}</button>
+      <button class="btn enter" @click="goCabinet()">{{ state.user ? ui('cabinet', state.lang) : ui('signIn', state.lang) }}</button>
     </div>
   </header>
 </template>

@@ -45,12 +45,6 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
       <p class="h">{{ ui('caseCard', lang) }}</p>
       <span class="chip"><span class="sw"></span>{{ t(route.title, lang) }}</span>
     </div>
-    <div v-if="state.ai" class="ai">
-      <p class="h-small">{{ ui('aiFacts', lang) }}</p>
-      <ul>
-        <li v-for="(f, i) in state.ai.facts" :key="i"><span>{{ t(f.label, lang) }}</span><b v-if="f.value">{{ typeof f.value === 'string' ? f.value : f.value[lang] }}</b></li>
-      </ul>
-    </div>
     <div v-if="state.sent.length" class="sent">
       <p class="h-small">{{ ui('sentTitle', lang) }}</p>
       <p v-for="s in state.sent" :key="s.ref" class="sent-row">

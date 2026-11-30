@@ -19,7 +19,7 @@ async function go() {
 <template>
   <div class="login">
     <aside class="art">
-      <Girih class="pattern" />
+      <Girih class="pattern" :cols="14" :rows="14" />
       <div class="art-copy">
         <p class="art-h">{{ ui('loginArtTitle', state.lang) }}</p>
         <ul>
