@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Lang } from '@huquqim/engine'
 import { ui } from '../i18n'
+import { goCabinet } from '../store'
 defineProps<{ lang: Lang }>()
 
 const rows = [
@@ -23,6 +24,16 @@ const rows = [
     q: { uz: 'Topshirish', ru: 'Подача' },
     them: { uz: 'Hujjat yuklab olinadi, topshirish sizda', ru: 'Документ скачивается, подача на вас' },
     us: { uz: 'Bir tugma - E-IMZO bilan idoraga', ru: 'Одна кнопка - в орган с E-IMZO' },
+  },
+  {
+    q: { uz: 'Muddatlar', ru: 'Сроки' },
+    them: { uz: 'Muddatlarni oʻzingiz hisoblaysiz va eslab qolasiz', ru: 'Сроки считаете и помните сами' },
+    us: { uz: 'Qonuniy muddatlar kalendari, eslatmalar va telefon kalendariga eksport', ru: 'Календарь сроков по закону, напоминания и экспорт в календарь телефона' },
+  },
+  {
+    q: { uz: 'Joriy ish', ru: 'Текущее дело' },
+    them: { uz: 'Har bir hujjat alohida shablon, ish tushunchasi yoʻq', ru: 'Каждый документ - отдельный шаблон, понятия дела нет' },
+    us: { uz: 'Kabinetda bosqich, tarix, hujjatlar va idoralar javoblari', ru: 'В кабинете этап, история, документы и ответы органов' },
   },
   {
     q: { uz: 'Javobdan keyin', ru: 'После ответа' },
@@ -49,6 +60,7 @@ const rows = [
       <span class="them"><span class="sr-only">Yurxizmat.uz - </span>{{ r.them[lang] }}</span>
       <span class="us"><span class="sr-only">Huquqim.uz - </span>{{ r.us[lang] }}</span>
     </div>
+    <button class="btn cta" @click="goCabinet()">{{ ui('cmpCta', lang) }}</button>
     <p class="note">{{ ui('cmpNote', lang) }} <a href="https://www.spot.uz/ru/2022/08/26/yurxizmat" target="_blank" rel="noopener">spot.uz</a></p>
   </div>
 </template>
@@ -97,6 +109,9 @@ const rows = [
   border-radius: 50%;
   background: var(--alimony);
   box-shadow: 0 0 0 4px rgba(200, 71, 58, 0.15);
+}
+.cta {
+  margin-top: 1.6rem;
 }
 .note {
   margin-top: 1rem;

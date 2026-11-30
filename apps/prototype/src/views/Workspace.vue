@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { stationIndex, t } from '@huquqim/engine'
-import { state, route, goHome, goTo } from '../store'
+import { state, route, goHome, goTo, goCabinet } from '../store'
 import { ui } from '../i18n'
 import Logo from '../components/Logo.vue'
 import LangSwitch from '../components/LangSwitch.vue'
@@ -36,6 +36,7 @@ const lawyer = () => {
             <button :aria-pressed="state.channel === 'tg'" @click="state.channel = 'tg'">{{ ui('telegram', state.lang) }}</button>
           </div>
           <LangSwitch />
+          <button v-if="state.user" class="btn small" @click="goCabinet()">{{ ui('cabinet', state.lang) }}</button>
         </div>
       </div>
       <div class="wrap">

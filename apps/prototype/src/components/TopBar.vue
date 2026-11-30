@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { state, goHome } from '../store'
+import { state, goHome, goCabinet } from '../store'
 import { ui } from '../i18n'
 import Logo from './Logo.vue'
 import LangSwitch from './LangSwitch.vue'
@@ -19,6 +19,7 @@ const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behav
         <a href="#people" @click.prevent="jump('people')">{{ ui('navPeople', state.lang) }}</a>
       </nav>
       <LangSwitch />
+      <button class="btn small enter" @click="goCabinet()">{{ state.user ? ui('cabinet', state.lang) : ui('signIn', state.lang) }}</button>
     </div>
   </header>
 </template>
@@ -39,8 +40,11 @@ const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behav
 }
 nav {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.4rem;
   margin-left: auto;
+}
+.bar {
+  gap: 1.2rem;
 }
 nav a {
   text-decoration: none;
@@ -55,7 +59,10 @@ nav a:hover {
   nav {
     display: none;
   }
-  .bar > :last-child {
+  .bar {
+    gap: 0.6rem;
+  }
+  .bar > :nth-child(3) {
     margin-left: auto;
   }
 }
