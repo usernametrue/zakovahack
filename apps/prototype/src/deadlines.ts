@@ -9,6 +9,10 @@ export interface Milestone {
   caseId: string
   routeId: string
   color: string
+  // step of the route the date belongs to, explained when the date is picked in the calendar
+  nodeId: string
+  // legal basis of the deadline, if the date is a legal deadline
+  basisId?: string
   // the case's own clock: moves forward when the prototype skips time
   clock: Date
 }
@@ -34,19 +38,19 @@ export function milestones(route: Route, c: Case): Milestone[] {
   const base = { caseId: c.id, routeId: route.id, color: route.color, clock: new Date(c.clock) }
   const out: Milestone[] = []
   const started = c.events.find((e) => e.type === 'started')
-  if (started) out.push({ ...base, date: new Date(started.at), kind: 'done', title: { uz: 'Ish ochildi', ru: 'Дело открыто' } })
-  for (const e of c.events) if (doneTypes.has(e.type)) out.push({ ...base, date: new Date(e.at), kind: 'done', title: e.label })
+  if (started) out.push({ ...base, date: new Date(started.at), kind: 'done', nodeId: started.nodeId, title: { uz: 'Ish ochildi', ru: 'Дело открыто' } })
+  for (const e of c.events) if (doneTypes.has(e.type)) out.push({ ...base, date: new Date(e.at), kind: 'done', nodeId: e.nodeId, title: e.label })
 
   const node = getNode(route, c.currentNodeId)
   if (node.deadline) {
     const due = addDays(stepSince(c), node.deadline.days, node.deadline.unit)
-    out.push({ ...base, date: due, kind: 'due', title: node.deadline.label })
+    out.push({ ...base, date: due, kind: 'due', nodeId: node.id, basisId: node.deadline.legalBasisId, title: node.deadline.label })
     const remind = new Date(due.getTime() - 2 * DAY)
-    if (remind.getTime() > new Date(stepSince(c)).getTime()) out.push({ ...base, date: remind, kind: 'reminder', title: { uz: 'Eslatma - 2 kun qoldi', ru: 'Напоминание - осталось 2 дня' } })
+    if (remind.getTime() > new Date(stepSince(c)).getTime()) out.push({ ...base, date: remind, kind: 'reminder', nodeId: node.id, title: { uz: 'Eslatma - 2 kun qoldi', ru: 'Напоминание - осталось 2 дня' } })
     for (const o of node.options ?? []) {
       const next = getNode(route, o.to)
       if (next.deadline && (next.kind === 'escalation' || next.kind === 'action') && next.id !== node.id) {
-        out.push({ ...base, date: addDays(due.toISOString(), next.deadline.days, next.deadline.unit), kind: 'next', title: { uz: `Agar javob boʻlmasa - ${tail(next.title.uz)}`, ru: `Если ответа нет - ${tail(next.title.ru)}` } })
+        out.push({ ...base, date: addDays(due.toISOString(), next.deadline.days, next.deadline.unit), kind: 'next', nodeId: next.id, basisId: next.deadline.legalBasisId, title: { uz: `Agar javob boʻlmasa - ${tail(next.title.uz)}`, ru: `Если ответа нет - ${tail(next.title.ru)}` } })
         break
       }
     }

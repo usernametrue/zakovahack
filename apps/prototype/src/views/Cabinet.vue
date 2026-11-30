@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { getNode, t, textVars, type Lang } from '@huquqim/engine'
-import { state, goCabinet, openRecord, signOut, goHome, type CabTab, type CaseRecord } from '../store'
+import { state, goCabinet, openRecord, open, signOut, goHome, type CabTab, type CaseRecord } from '../store'
 import { routes } from '../routes'
 import { ui } from '../i18n'
 import { milestones, daysLeft, sameDay, toIcs, type Milestone } from '../deadlines'
@@ -16,6 +16,7 @@ import Girih from '../components/Girih.vue'
 import CountdownRing from '../components/cabinet/CountdownRing.vue'
 import CalendarMonth from '../components/cabinet/CalendarMonth.vue'
 import MilestoneTimeline from '../components/cabinet/MilestoneTimeline.vue'
+import CaseView from '../components/cabinet/CaseView.vue'
 
 const lang = computed<Lang>(() => state.lang)
 
@@ -63,6 +64,29 @@ const tabs: { id: CabTab; icon: string }[] = [
 // calendar tab
 const pickedDay = ref<Date>(upcoming.value.find((m) => m.kind === 'due')?.date ?? new Date())
 const dayItems = computed(() => allMs.value.filter((m) => sameDay(m.date, pickedDay.value)))
+const summaryOf = (caseId: string) => summaries.value.find((s) => s.rec.case.id === caseId)
+// what the picked date means: which case, which step, on what legal basis
+const explain = (m: Milestone) => {
+  const s = summaryOf(m.caseId)
+  const route = routes[m.routeId]
+  const node = route.nodes.find((n) => n.id === m.nodeId)
+  const basis = m.basisId ? route.legalBasis[m.basisId] : undefined
+  const d = daysLeft(m.date, m.clock)
+  return {
+    s,
+    step: node && s ? t(node.title, lang.value, docVars(s.rec)) : '',
+    basis: basis ? { text: `${t(basis.act, lang.value)}, ${basis.article}`, url: basis.lexUrl } : null,
+    rel: d === 0 ? ui('calToday', lang.value) : d > 0 ? `${d} ${ui('calLeft', lang.value)}` : `${-d} ${ui('calPast', lang.value)}`,
+  }
+}
+function showDay(d: Date) {
+  pickedDay.value = d
+  goCabinet('calendar')
+}
+
+// new case from the cabinet: pick a situation, the case opens right here and joins the list
+const situations = computed(() => Object.values(routes).flatMap((r) => r.entries.map((e) => ({ route: r, entry: e }))))
+const pickerOpen = ref(false)
 function downloadIcs() {
   const ics = toIcs(upcoming.value, routes, lang.value)
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
@@ -99,7 +123,7 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
     <aside class="side">
       <a href="#/" class="brand" @click.prevent="goHome()"><Logo /></a>
       <nav>
-        <button v-for="tb in tabs" :key="tb.id" :aria-current="state.tab === tb.id ? 'page' : undefined" @click="goCabinet(tb.id)">
+        <button v-for="tb in tabs" :key="tb.id" :aria-current="state.tab === tb.id || (tb.id === 'cases' && state.tab === 'case') ? 'page' : undefined" @click="goCabinet(tb.id)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="tb.icon" /></svg>
           {{ ui(('tab_' + tb.id) as 'tab_home', lang) }}
           <span v-if="tb.id === 'cases'" class="count">{{ active.length }}</span>
@@ -146,6 +170,15 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
             <p class="nc-sub">{{ ui('cabNewSub', lang) }}</p>
           </div>
           <AiBox :lang="lang" class="ai-in" />
+          <div class="pick-wrap">
+            <p class="pick-h">{{ ui('cabPick', lang) }}</p>
+            <div class="sits">
+              <button v-for="x in situations" :key="x.route.id + x.entry.id" class="sit" :style="{ '--c': x.route.color }" @click="open(x.route.id, x.entry.id)">
+                <span class="sw"></span>
+                <span><b>{{ t(x.entry.title, lang) }}</b><small>{{ t(x.route.title, lang) }}</small></span>
+              </button>
+            </div>
+          </div>
         </article>
         <article v-if="current" class="current" :style="{ '--c': current.route.color }">
           <div class="cur-head">
@@ -172,8 +205,10 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           <h3>{{ ui('cabSoon', lang) }}</h3>
           <ul>
             <li v-for="(m, i) in upcoming.slice(0, 4)" :key="i" :class="m.kind" :style="{ '--c': m.color }">
-              <span class="d"><b>{{ m.date.getDate() }}</b>{{ shortDate(m.date).slice(3) }}</span>
-              <span>{{ m.title[lang] }}<small>{{ daysLeft(m.date, m.clock) }} {{ ui('daysLeft', lang) }}</small></span>
+              <button class="soon-btn" @click="showDay(m.date)">
+                <span class="d"><b>{{ m.date.getDate() }}</b>{{ shortDate(m.date).slice(3) }}</span>
+                <span>{{ m.title[lang] }}<small>{{ daysLeft(m.date, m.clock) }} {{ ui('daysLeft', lang) }}</small></span>
+              </button>
             </li>
           </ul>
           <button class="link" @click="goCabinet('calendar')">{{ ui('cabAllDates', lang) }}</button>
@@ -188,7 +223,16 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
 
       <!-- CASES -->
       <section v-else-if="state.tab === 'cases'" class="cases">
-        <h2>{{ ui('tab_cases', lang) }}</h2>
+        <div class="cases-head">
+          <h2>{{ ui('tab_cases', lang) }}</h2>
+          <button class="btn small" :aria-expanded="pickerOpen" @click="pickerOpen = !pickerOpen">{{ ui('cabNewCase', lang) }}</button>
+        </div>
+        <div v-if="pickerOpen" class="sits in-cases">
+          <button v-for="x in situations" :key="x.route.id + x.entry.id" class="sit" :style="{ '--c': x.route.color }" @click="open(x.route.id, x.entry.id)">
+            <span class="sw"></span>
+            <span><b>{{ t(x.entry.title, lang) }}</b><small>{{ t(x.route.title, lang) }}</small></span>
+          </button>
+        </div>
         <button v-for="s in summaries" :key="s.rec.id" class="case-row" :class="{ closed: !s.active }" :style="{ '--c': s.route.color }" @click="openRecord(s.rec.id)">
           <span class="bar"></span>
           <span class="cr-main">
@@ -223,11 +267,26 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           <CalendarMonth :items="allMs" :lang="lang" :start="pickedDay" :initial="pickedDay" @pick="pickedDay = $event" />
           <aside class="day-panel">
             <h3>{{ longDate(pickedDay, lang) }}</h3>
-            <p v-if="!dayItems.length" class="muted">{{ ui('cabNoEvents', lang) }}</p>
-            <ul v-else>
-              <li v-for="(m, i) in dayItems" :key="i" :style="{ '--c': m.color }">
-                <span class="sw"></span>
-                <span>{{ m.title[lang] }}<small>{{ t(routes[m.routeId].title, lang) }}</small></span>
+            <template v-if="!dayItems.length">
+              <p class="muted">{{ ui('cabNoEvents', lang) }}</p>
+              <p class="hint">{{ ui('calHint', lang) }}</p>
+            </template>
+            <ul v-else class="evs">
+              <li v-for="(m, i) in dayItems" :key="i" class="ev" :class="m.kind" :style="{ '--c': m.color }">
+                <template v-for="x in [explain(m)]" :key="'x'">
+                  <div class="ev-head">
+                    <span class="kind"><i class="lg" :class="m.kind"></i>{{ ui(('calKind_' + m.kind) as 'calKind_due', lang) }}</span>
+                    <span class="rel">{{ x.rel }}</span>
+                  </div>
+                  <b class="ev-title">{{ m.title[lang] }}</b>
+                  <p class="why">{{ ui(('calWhy_' + m.kind) as 'calWhy_due', lang) }}</p>
+                  <dl class="ev-meta">
+                    <div v-if="x.s"><dt>{{ ui('tab_case', lang) }}</dt><dd>{{ caseTitle(x.s) }}<small>{{ t(x.s.route.title, lang) }}</small></dd></div>
+                    <div v-if="x.step"><dt>{{ ui('calStep', lang) }}</dt><dd>{{ x.step }}</dd></div>
+                    <div v-if="x.basis"><dt>{{ ui('calBasis', lang) }}</dt><dd><a :href="x.basis.url" target="_blank" rel="noopener">{{ x.basis.text }}</a></dd></div>
+                  </dl>
+                  <button v-if="x.s" class="btn small" @click="openRecord(x.s.rec.id)">{{ ui('cabOpenCase', lang) }}</button>
+                </template>
               </li>
             </ul>
             <template v-for="s in active" :key="s.rec.id">
@@ -237,6 +296,9 @@ const statusOf = (s: (typeof summaries.value)[number]) => (s.active ? t(s.node.t
           </aside>
         </div>
       </section>
+
+      <!-- OPEN CASE, inside the cabinet -->
+      <CaseView v-else-if="state.tab === 'case' && state.case" />
 
       <!-- DOCS -->
       <section v-else class="docs">
@@ -583,12 +645,26 @@ h3 {
   display: grid;
   gap: 0.6rem;
 }
-.soon li {
+.soon-btn {
   display: grid;
   grid-template-columns: 3.2rem 1fr;
   gap: 0.8rem;
   align-items: center;
+  width: 100%;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
   font-size: 0.9rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.soon-btn:hover {
+  background: var(--paper);
 }
 .soon li small {
   display: block;
@@ -927,5 +1003,144 @@ h3 {
   .cr-mini {
     display: none;
   }
+}
+.pick-wrap {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--rule);
+  padding-top: 1rem;
+}
+.pick-h {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.sits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.6rem;
+}
+.sits.in-cases {
+  padding: 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-panel);
+}
+.sit {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c);
+  border-radius: 10px;
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.sit:hover {
+  border-color: var(--c);
+  background: var(--sheet);
+}
+.sit b {
+  display: block;
+  font-size: 0.92rem;
+}
+.sit small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+.sit .sw {
+  flex: none;
+}
+.cases-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.day-panel ul.evs {
+  gap: 0.8rem;
+}
+.day-panel li.ev {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  background: var(--paper);
+  animation: ev-in 0.35s var(--ease) both;
+}
+.day-panel li.ev.next {
+  border-left-style: dashed;
+}
+@keyframes ev-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.ev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.ev-head .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+.ev-head .rel {
+  font-weight: 650;
+  color: var(--ink);
+}
+.ev-title {
+  font-size: 1rem;
+}
+.why {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.ev-meta {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.2rem 0;
+  font-size: 0.85rem;
+}
+.ev-meta div {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.5rem;
+}
+.ev-meta dt {
+  color: var(--ink-faint);
+}
+.ev-meta dd {
+  margin: 0;
+}
+.ev-meta dd small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+}
+.ev-meta a {
+  color: inherit;
+}
+.ev .btn {
+  justify-self: start;
 }
 </style>

@@ -5,7 +5,7 @@ import type { Analysis } from './analyze'
 import { sampleProfile } from './profile'
 
 type View = 'landing' | 'case' | 'login' | 'cabinet'
-export type CabTab = 'home' | 'cases' | 'calendar' | 'docs'
+export type CabTab = 'home' | 'cases' | 'calendar' | 'docs' | 'case'
 export type Sent = { nodeId: string; authority: string; at: string; ref: string }
 
 export interface CaseRecord {
@@ -69,12 +69,29 @@ function persistActive() {
   else state.cases.unshift(rec)
 }
 
+// Signed in: every case lives inside the cabinet, so the person never leaves their account
+function showCase() {
+  if (state.user && state.case) {
+    state.view = 'cabinet'
+    state.tab = 'case'
+    const h = `#/cabinet/case/${state.case.id}`
+    if (location.hash !== h) location.hash = h
+  } else state.view = 'case'
+  window.scrollTo({ top: 0 })
+}
+
 export function open(routeId: string, entryId: string) {
   persistActive()
   state.routeId = routeId
   state.case = startCase(routes[routeId], entryId)
   state.ai = null
   state.sent = []
+  if (state.user) {
+    // a new case is added to the cabinet list right away
+    persistActive()
+    showCase()
+    return
+  }
   state.view = 'case'
   location.hash = `#/${routeId}/${entryId}`
   window.scrollTo({ top: 0 })
@@ -88,6 +105,7 @@ export function openRecord(id: string) {
   state.case = rec.case
   state.sent = rec.sent
   state.ai = rec.ai
+  if (state.user) return showCase()
   state.view = 'case'
   if (location.hash !== `#/case/${id}`) location.hash = `#/case/${id}`
   window.scrollTo({ top: 0 })
@@ -138,6 +156,9 @@ export function goTo(nodeId: string) {
 export function warp(days: number) {
   if (state.case) state.case = skipTime(state.case, days)
 }
+
+// every answer, submission and time skip goes straight into the cabinet: list, calendar and documents follow it
+watch(() => [state.case, state.sent, state.ai], persistActive, { deep: true })
 
 // ---------- sample account ----------
 const DAY = 86400000
@@ -219,6 +240,15 @@ function fromHash() {
   if (a === 'cabinet') {
     if (!state.user) {
       state.view = 'login'
+      return
+    }
+    if (b === 'case') {
+      const id = parts[2]
+      if (id && state.case?.id !== id) openRecord(id)
+      if (state.case) {
+        state.tab = 'case'
+        state.view = 'cabinet'
+      } else goCabinet('cases')
       return
     }
     state.tab = (['home', 'cases', 'calendar', 'docs'].includes(b) ? b : 'home') as CabTab
