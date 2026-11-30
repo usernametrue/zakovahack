@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { computeVars, formatSum, getNode, t, type Case, type Lang, type Route } from '@huquqim/engine'
+import { ui } from '../i18n'
+import { shortDate } from '../format'
+
+const props = defineProps<{ route: Route; c: Case; lang: Lang }>()
+const vars = computed(() => computeVars(props.route, props.c))
+const sums = computed(() => {
+  const v = vars.value
+  const rows: { k: string; v: string }[] = []
+  const L = (uz: string, ru: string) => (props.lang === 'uz' ? uz : ru)
+  if (v.monthly) rows.push({ k: L('Oylik aliment', 'Алименты в месяц'), v: formatSum(v.monthly, props.lang) })
+  if (v.debt) rows.push({ k: L('Qarz', 'Долг'), v: formatSum(v.debt, props.lang) })
+  if (v.penalty) rows.push({ k: L('Neustoyka', 'Неустойка'), v: formatSum(v.penalty, props.lang) })
+  if (v.compensation) rows.push({ k: L('Kompensatsiya', 'Компенсация'), v: formatSum(v.compensation, props.lang) })
+  if (v.total && v.compensation) rows.push({ k: L('Jami', 'Всего'), v: formatSum(v.total, props.lang) })
+  return rows
+})
+const events = computed(() => props.c.events.filter((e) => e.type !== 'started').slice().reverse())
+const fmt = (iso: string) => shortDate(new Date(iso))
+// number answers show the value next to the question
+const label = (e: Case['events'][number]) => {
+  const n = props.route.nodes.find((x) => x.id === e.nodeId)
+  if (e.type === 'answered' && n?.kind === 'number' && n.field) {
+    const v = props.c.answers[n.field]
+    if (v !== undefined) return `${t(getNode(props.route, n.id).title, props.lang)} ${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} ${t(n.unit, props.lang)}`
+  }
+  return t(e.label, props.lang)
+}
+const kindLabel: Record<string, { uz: string; ru: string }> = {
+  submitted: { uz: 'Topshirildi', ru: 'Подано' },
+  responseReceived: { uz: 'Javob', ru: 'Ответ' },
+  escalated: { uz: 'Eskalatsiya', ru: 'Эскалация' },
+  handedOff: { uz: 'Mutaxassis', ru: 'Специалист' },
+  timeSkipped: { uz: 'Vaqt', ru: 'Время' },
+  answered: { uz: 'Javob berildi', ru: 'Ответ на вопрос' },
+}
+</script>
+
+<template>
+  <aside class="panel" :style="{ '--c': route.color }">
+    <div class="head">
+      <p class="h">{{ ui('caseCard', lang) }}</p>
+      <span class="chip"><span class="sw"></span>{{ t(route.title, lang) }}</span>
+    </div>
+    <dl v-if="sums.length" class="sums">
+      <div v-for="r in sums" :key="r.k">
+        <dt>{{ r.k }}</dt>
+        <dd>{{ r.v }}</dd>
+      </div>
+    </dl>
+    <p class="h">{{ ui('history', lang) }}</p>
+    <ol v-if="events.length" class="events">
+      <li v-for="(e, i) in events" :key="i" :class="`e-${e.type}`">
+        <span class="d">{{ fmt(e.at) }}</span>
+        <span class="what">
+          <span class="type">{{ kindLabel[e.type]?.[lang] }}</span>
+          {{ label(e) }}
+        </span>
+      </li>
+    </ol>
+    <p v-else class="empty">{{ ui('noEvents', lang) }}</p>
+    <p class="note">{{ ui('prototype', lang) }}</p>
+  </aside>
+</template>
+
+<style scoped>
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding: 1.3rem;
+  border-radius: var(--r-panel);
+  border: 1px dashed var(--ink-faint);
+  font-size: 0.9rem;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.h {
+  font-weight: 700;
+}
+.sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.sums {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0;
+  border-block: 1px solid var(--rule);
+}
+.sums div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sums dt {
+  color: var(--ink-soft);
+}
+.sums dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.9rem;
+  display: grid;
+  gap: 0.6rem;
+  border-left: 3px solid var(--rule);
+}
+.events li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.4rem;
+}
+.events li::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.9rem - 6.5px);
+  top: 0.45em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 2.5px solid var(--rule);
+}
+.events li:first-child::before {
+  border-color: var(--c);
+}
+.e-submitted::before,
+.e-escalated::before {
+  background: var(--c) !important;
+  border-color: var(--c) !important;
+}
+.d {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.type {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+}
+.empty,
+.note {
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+</style>

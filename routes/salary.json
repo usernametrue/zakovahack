@@ -1,0 +1,248 @@
+{
+  "id": "salary",
+  "version": "0.1.0",
+  "color": "#1F8A70",
+  "title": { "uz": "Ish haqi", "ru": "Зарплата" },
+  "tagline": {
+    "uz": "Toʻlanmagan ish haqini sudgacha undirish",
+    "ru": "Вернуть невыплаченную зарплату до суда"
+  },
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "stations": [
+    { "id": "holat", "title": { "uz": "Vaziyat", "ru": "Ситуация" } },
+    { "id": "hisob", "title": { "uz": "Hisob", "ru": "Расчёт" } },
+    { "id": "talab", "title": { "uz": "Talab", "ru": "Требование" } },
+    { "id": "inspeksiya", "title": { "uz": "Inspeksiya", "ru": "Инспекция" } },
+    { "id": "keyingi", "title": { "uz": "Keyingi", "ru": "Дальше" } }
+  ],
+  "entries": [
+    {
+      "id": "unpaid",
+      "title": { "uz": "Ish haqi toʻlanmadi", "ru": "Не выплатили зарплату" },
+      "hint": { "uz": "Oylik, taʼtil puli yoki boʻshatilgandagi hisob-kitob", "ru": "Зарплата, отпускные или расчёт при увольнении" },
+      "start": "q-what"
+    }
+  ],
+  "params": {
+    "refinancingRate": {
+      "value": 0.14,
+      "title": { "uz": "Markaziy bankning qayta moliyalash (asosiy) stavkasi", "ru": "Ставка рефинансирования (основная ставка) Центрального банка" },
+      "legalBasisId": "mk-333",
+      "source": { "title": "cbu.uz", "url": "https://cbu.uz/uz/monetary-policy/refinancing-rate" }
+    },
+    "compensationShareOfRate": {
+      "value": 0.1,
+      "title": { "uz": "Kechiktirilgan har bir kun uchun kompensatsiya, stavkaning ulushi", "ru": "Компенсация за каждый день задержки, доля ставки" },
+      "legalBasisId": "mk-333"
+    }
+  },
+  "authorities": {
+    "employer": {
+      "name": { "uz": "Ish beruvchi", "ru": "Работодатель" },
+      "howToSubmit": {
+        "uz": "Talabni ikki nusxada rahbar nomiga devonxonaga topshiring, ikkinchi nusxaga qabul sanasini yozdiring. Qabul qilishmasa, buyurtma xat bilan yuboring.",
+        "ru": "Сдайте требование в двух экземплярах на имя руководителя в канцелярию и попросите отметить дату на втором. Если не принимают, отправьте заказным письмом."
+      }
+    },
+    "labor-inspection": {
+      "name": { "uz": "Kambagʻallikni qisqartirish va bandlik vazirligi huzuridagi Davlat mehnat inspeksiyasi", "ru": "Государственная инспекция труда при Министерстве по сокращению бедности и занятости" },
+      "howToSubmit": {
+        "uz": "Murojaatni hududiy inspeksiyaga shaxsan, pochta orqali yoki Virtual qabulxona orqali elektron shaklda yuboring.",
+        "ru": "Подайте обращение в территориальную инспекцию лично, почтой или электронно через Виртуальную приёмную."
+      },
+      "onlineUrl": "https://pm.gov.uz"
+    }
+  },
+  "documents": {
+    "salary-demand": {
+      "title": { "uz": "Ish haqini toʻlash toʻgʻrisida yozma talab", "ru": "Письменное требование о выплате заработной платы" },
+      "addressee": { "uz": "[Tashkilot nomi] rahbari [F.I.Sh.]ga", "ru": "Руководителю [наименование организации] [Ф.И.О.]" },
+      "body": {
+        "uz": "Men, [F.I.Sh.], [sana]dan beri [lavozim] lavozimida ishlayman. Mehnat kodeksining 253-moddasiga koʻra ish haqi har yarim oyda kamida bir marta toʻlanishi kerak, lekin menga {{salaryAmount}} miqdoridagi toʻlov {{delayDays}} kundan beri berilmagan.\n\nMehnat kodeksining 333-moddasiga asosan qarzni kechiktirilgan har bir kun uchun pulli kompensatsiya bilan birga toʻlashingizni talab qilaman. Bugungi kunga kompensatsiya taxminan {{compensation}}, jami {{total}}.\n\nToʻlov qilinmasa, Davlat mehnat inspeksiyasiga murojaat qilaman.",
+        "ru": "Я, [Ф.И.О.], работаю в должности [должность] с [дата]. По статье 253 Трудового кодекса зарплата выплачивается не реже раза в полмесяца, однако выплата в размере {{salaryAmount}} задерживается уже {{delayDays}} дн.\n\nНа основании статьи 333 Трудового кодекса требую выплатить задолженность вместе с денежной компенсацией за каждый день задержки. На сегодня компенсация составляет около {{compensation}}, всего {{total}}.\n\nПри невыплате я обращусь в Государственную инспекцию труда."
+      },
+      "attachments": [
+        { "uz": "Mehnat shartnomasi nusxasi", "ru": "Копия трудового договора" },
+        { "uz": "Ish haqi tushmaganini koʻrsatuvchi bank koʻchirmasi", "ru": "Банковская выписка без поступления зарплаты" }
+      ]
+    },
+    "inspection-complaint": {
+      "title": { "uz": "Ish haqi toʻlanmagani haqida murojaat", "ru": "Обращение о невыплате заработной платы" },
+      "addressee": { "uz": "Davlat mehnat inspeksiyasi [hudud] boʻlimiga", "ru": "В [территориальный] отдел Государственной инспекции труда" },
+      "body": {
+        "uz": "Ish beruvchim [tashkilot nomi, manzil, STIR] menga {{salaryAmount}} miqdoridagi ish haqini {{delayDays}} kundan beri toʻlamayapti. [Sana] kuni rahbarga yozma talab topshirdim, toʻlov qilinmadi.\n\nMehnat kodeksining 253 va 333-moddalari buzilishini tekshirishingizni va ish haqini kompensatsiya bilan birga undirishga yordam berishingizni soʻrayman.",
+        "ru": "Мой работодатель [наименование, адрес, ИНН] не выплачивает мне заработную плату в размере {{salaryAmount}} уже {{delayDays}} дн. [Дата] я вручил(а) руководителю письменное требование, выплаты не последовало.\n\nПрошу проверить нарушение статей 253 и 333 Трудового кодекса и содействовать взысканию зарплаты вместе с компенсацией."
+      },
+      "attachments": [
+        { "uz": "Ish beruvchiga berilgan talab nusxasi", "ru": "Копия требования работодателю" },
+        { "uz": "Mehnat shartnomasi nusxasi", "ru": "Копия трудового договора" }
+      ]
+    }
+  },
+  "legalBasis": {
+    "mk-253": { "act": { "uz": "Mehnat kodeksi", "ru": "Трудовой кодекс" }, "article": "253", "lexUrl": "https://lex.uz/docs/6257291", "checkedAt": "2026-11-30" },
+    "mk-333": { "act": { "uz": "Mehnat kodeksi", "ru": "Трудовой кодекс" }, "article": "333", "lexUrl": "https://lex.uz/docs/6257291", "checkedAt": "2026-11-30" },
+    "murojaat-28": { "act": { "uz": "«Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida»gi Qonun", "ru": "Закон «Об обращениях физических и юридических лиц»" }, "article": "28", "lexUrl": "https://lex.uz/docs/3336171", "checkedAt": "2026-11-30" }
+  },
+  "nodes": [
+    {
+      "id": "q-what",
+      "kind": "question",
+      "station": "holat",
+      "title": { "uz": "Nima toʻlanmadi?", "ru": "Что не выплатили?" },
+      "options": [
+        { "id": "salary", "label": { "uz": "Oylik ish haqi", "ru": "Зарплату" }, "set": { "salaryKind": "salary" }, "to": "q-amount" },
+        { "id": "final", "label": { "uz": "Boʻshatilgandagi hisob-kitob", "ru": "Расчёт при увольнении" }, "set": { "salaryKind": "final" }, "to": "q-amount" },
+        { "id": "vacation", "label": { "uz": "Taʼtil puli", "ru": "Отпускные" }, "set": { "salaryKind": "vacation" }, "to": "q-amount" }
+      ]
+    },
+    {
+      "id": "q-amount",
+      "kind": "number",
+      "station": "holat",
+      "field": "salaryAmount",
+      "min": 1,
+      "unit": { "uz": "soʻm", "ru": "сум" },
+      "title": { "uz": "Qancha toʻlanmagan?", "ru": "Сколько не выплатили?" },
+      "next": "q-days"
+    },
+    {
+      "id": "q-days",
+      "kind": "number",
+      "station": "holat",
+      "field": "delayDays",
+      "min": 1,
+      "max": 2000,
+      "unit": { "uz": "kun", "ru": "дн." },
+      "title": { "uz": "Toʻlov necha kun kechikdi?", "ru": "На сколько дней задержали?" },
+      "next": "calc-salary"
+    },
+    {
+      "id": "calc-salary",
+      "kind": "path",
+      "station": "hisob",
+      "calc": "salaryDebt",
+      "legalBasisIds": ["mk-253", "mk-333"],
+      "title": { "uz": "Sizga {{total}} toʻlanishi kerak", "ru": "Вам должны {{total}}" },
+      "body": {
+        "uz": "Qarz {{salaryAmount}} va kechikish uchun kompensatsiya taxminan {{compensation}}. Kompensatsiya ish beruvchining aybi boʻlmasa ham toʻlanadi.",
+        "ru": "Долг {{salaryAmount}} и компенсация за задержку около {{compensation}}. Компенсация положена, даже если работодатель не виноват в задержке."
+      },
+      "options": [
+        { "id": "demand", "recommended": true, "label": { "uz": "Ish beruvchiga yozma talab", "ru": "Письменное требование работодателю" }, "hint": { "uz": "Koʻpincha shu yetarli boʻladi", "ru": "Часто этого достаточно" }, "to": "act-demand" },
+        { "id": "inspection", "label": { "uz": "Darhol mehnat inspeksiyasiga", "ru": "Сразу в инспекцию труда" }, "term": { "uz": "Javob 15 kungacha", "ru": "Ответ до 15 дней" }, "to": "act-inspection" },
+        { "id": "lawyer", "label": { "uz": "Yuristga topshirish", "ru": "Передать юристу" }, "to": "spec-lawyer" }
+      ]
+    },
+    {
+      "id": "act-demand",
+      "kind": "action",
+      "station": "talab",
+      "authority": "employer",
+      "documentId": "salary-demand",
+      "legalBasisIds": ["mk-253", "mk-333"],
+      "title": { "uz": "Talab tayyor", "ru": "Требование готово" },
+      "body": { "uz": "Qavslar ichidagi joylarni toʻldiring. Qabul sanasi yozilgan nusxa keyingi bosqich uchun kerak boʻladi.", "ru": "Заполните места в скобках. Экземпляр с датой приёма понадобится на следующем шаге." },
+      "steps": [
+        { "uz": "Ikki nusxada chop eting va imzolang", "ru": "Распечатайте в двух экземплярах и подпишите" },
+        { "uz": "Devonxonaga topshiring, qabul sanasini yozdiring", "ru": "Сдайте в канцелярию, попросите отметить дату" }
+      ],
+      "options": [
+        { "id": "submitted", "label": { "uz": "Topshirildi", "ru": "Вручено" }, "to": "wait-demand" }
+      ]
+    },
+    {
+      "id": "wait-demand",
+      "kind": "wait",
+      "station": "talab",
+      "title": { "uz": "Ish beruvchi javobini kutyapmiz", "ru": "Ждём ответа работодателя" },
+      "body": { "uz": "Bir necha kundan keyin natijani belgilang.", "ru": "Через несколько дней отметьте результат." },
+      "options": [
+        { "id": "paid", "label": { "uz": "Toʻlashdi", "ru": "Выплатили" }, "to": "done-paid" },
+        { "id": "not", "label": { "uz": "Toʻlashmadi yoki rad etishdi", "ru": "Не выплатили или отказали" }, "to": "act-inspection" }
+      ]
+    },
+    {
+      "id": "act-inspection",
+      "kind": "action",
+      "station": "inspeksiya",
+      "authority": "labor-inspection",
+      "documentId": "inspection-complaint",
+      "legalBasisIds": ["mk-333", "murojaat-28"],
+      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Inspeksiya javob berishi kerak", "ru": "Инспекция должна ответить" }, "legalBasisId": "murojaat-28" },
+      "title": { "uz": "Mehnat inspeksiyasiga murojaat", "ru": "Обращение в инспекцию труда" },
+      "body": { "uz": "Inspeksiya ish beruvchini tekshiradi va qoidabuzarlik tasdiqlansa, ish haqini undirishga yordam beradi.", "ru": "Инспекция проверит работодателя и при подтверждении нарушения поможет взыскать зарплату." },
+      "steps": [
+        { "uz": "Ish beruvchiga berilgan talab nusxasini ilova qiling", "ru": "Приложите копию требования работодателю" },
+        { "uz": "Virtual qabulxona yoki hududiy boʻlim orqali yuboring", "ru": "Отправьте через Виртуальную приёмную или территориальный отдел" }
+      ],
+      "options": [
+        { "id": "submitted", "label": { "uz": "Topshirildi", "ru": "Подано" }, "to": "wait-inspection" }
+      ]
+    },
+    {
+      "id": "wait-inspection",
+      "kind": "wait",
+      "station": "inspeksiya",
+      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Javob muddati", "ru": "Срок ответа" }, "legalBasisId": "murojaat-28" },
+      "title": { "uz": "Inspeksiya javobini kutyapmiz", "ru": "Ждём ответа инспекции" },
+      "options": [
+        { "id": "got", "label": { "uz": "Javob keldi", "ru": "Ответ пришёл" }, "to": "resp-inspection" },
+        { "id": "silent", "label": { "uz": "Javob yoʻq", "ru": "Ответа нет" }, "to": "esc-next" }
+      ]
+    },
+    {
+      "id": "resp-inspection",
+      "kind": "response",
+      "station": "inspeksiya",
+      "title": { "uz": "Inspeksiya nima qildi?", "ru": "Что сделала инспекция?" },
+      "options": [
+        { "id": "paid", "label": { "uz": "Ish haqi undirildi", "ru": "Зарплату взыскали" }, "to": "done-paid" },
+        { "id": "court", "label": { "uz": "Sudga daʼvo tayyorlandi", "ru": "Подготовлен иск в суд" }, "to": "esc-next" },
+        { "id": "nothing", "label": { "uz": "Yordam bermadi", "ru": "Не помогла" }, "to": "esc-next" }
+      ]
+    },
+    {
+      "id": "esc-next",
+      "kind": "escalation",
+      "station": "keyingi",
+      "title": { "uz": "Keyingi qadam: sud", "ru": "Следующий шаг: суд" },
+      "body": { "uz": "Sud bosqichi keyingi versiyada qoʻshiladi. Hozir ishni barcha hujjatlar bilan yuristga topshirish mumkin.", "ru": "Судебная часть маршрута появится в следующей версии. Сейчас дело можно передать юристу со всеми документами." },
+      "options": [
+        { "id": "lawyer", "label": { "uz": "Yuristni ulash", "ru": "Подключить юриста" }, "to": "spec-lawyer" }
+      ]
+    },
+    {
+      "id": "spec-lawyer",
+      "kind": "specialist",
+      "station": "keyingi",
+      "specialistKind": "lawyer",
+      "title": { "uz": "Ishni yuristga topshiring", "ru": "Передайте дело юристу" },
+      "body": { "uz": "Yurist hisob-kitob, talab va inspeksiya javobi bilan birga ish kartochkasini oladi.", "ru": "Юрист получит карточку дела вместе с расчётом, требованием и ответом инспекции." },
+      "options": [
+        { "id": "sent", "label": { "uz": "Ariza yuborish", "ru": "Отправить заявку" }, "to": "done-handoff" }
+      ]
+    },
+    {
+      "id": "done-paid",
+      "kind": "done",
+      "station": "keyingi",
+      "title": { "uz": "Ish haqi toʻlandi", "ru": "Зарплату выплатили" },
+      "body": { "uz": "Kompensatsiya ham toʻlanganini tekshiring. Toʻlanmagan boʻlsa, talabni yana bering.", "ru": "Проверьте, что выплатили и компенсацию. Если нет, подайте требование снова." },
+      "options": [
+        { "id": "again", "label": { "uz": "Kompensatsiya toʻlanmadi", "ru": "Компенсацию не выплатили" }, "to": "act-demand" }
+      ]
+    },
+    {
+      "id": "done-handoff",
+      "kind": "done",
+      "station": "keyingi",
+      "title": { "uz": "Ariza yuborildi", "ru": "Заявка отправлена" },
+      "body": { "uz": "Yurist ish kartochkasini oldi va siz bilan bogʻlanadi.", "ru": "Юрист получил карточку дела и свяжется с вами." },
+      "options": [
+        { "id": "restart", "label": { "uz": "Boshidan", "ru": "Сначала" }, "to": "q-what" }
+      ]
+    }
+  ]
+}

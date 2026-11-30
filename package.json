@@ -1,0 +1,14 @@
+{
+  "name": "huquqim",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w apps/prototype",
+    "build": "npm run validate && npm run build -w apps/prototype",
+    "validate": "node scripts/validate-routes.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

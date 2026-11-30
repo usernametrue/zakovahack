@@ -1,0 +1,29 @@
+# Validates routes and publishes the prototype to GitLab Pages.
+image: node:22-alpine
+
+stages:
+  - validate
+  - deploy
+
+cache:
+  key:
+    files: [package-lock.json]
+  paths: [.npm/]
+
+before_script:
+  - npm ci --cache .npm --prefer-offline
+
+validate-routes:
+  stage: validate
+  script:
+    - npm run validate
+
+pages:
+  stage: deploy
+  script:
+    - npm run build
+    - rm -rf public && cp -r apps/prototype/dist public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
