@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { computeVars, formatSum, getNode, t, type Case, type Lang, type Route } from '@huquqim/engine'
 import { ui } from '../i18n'
 import { shortDate } from '../format'
+import { state } from '../store'
 
 const props = defineProps<{ route: Route; c: Case; lang: Lang }>()
 const vars = computed(() => computeVars(props.route, props.c))
@@ -43,6 +44,19 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
     <div class="head">
       <p class="h">{{ ui('caseCard', lang) }}</p>
       <span class="chip"><span class="sw"></span>{{ t(route.title, lang) }}</span>
+    </div>
+    <div v-if="state.ai" class="ai">
+      <p class="h-small">{{ ui('aiFacts', lang) }}</p>
+      <ul>
+        <li v-for="(f, i) in state.ai.facts" :key="i"><span>{{ t(f.label, lang) }}</span><b v-if="f.value">{{ typeof f.value === 'string' ? f.value : f.value[lang] }}</b></li>
+      </ul>
+    </div>
+    <div v-if="state.sent.length" class="sent">
+      <p class="h-small">{{ ui('sentTitle', lang) }}</p>
+      <p v-for="s in state.sent" :key="s.ref" class="sent-row">
+        <span class="stamp">{{ s.authority }}</span>
+        <span>{{ s.ref }}, {{ fmt(s.at) }}</span>
+      </p>
     </div>
     <dl v-if="sums.length" class="sums">
       <div v-for="r in sums" :key="r.k">
@@ -151,6 +165,46 @@ const kindLabel: Record<string, { uz: string; ru: string }> = {
   display: block;
   font-size: 0.72rem;
   color: var(--ink-faint);
+}
+.h-small {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-bottom: 0.35rem;
+}
+.ai ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.ai li {
+  display: inline-flex;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(31, 138, 112, 0.1);
+}
+.ai li b {
+  color: #145c4b;
+  font-weight: 650;
+}
+.sent-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.stamp {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--seal);
+  border: 1.5px solid var(--seal);
+  border-radius: 4px;
+  padding: 0 0.35rem;
+  rotate: -3deg;
 }
 .empty,
 .note {

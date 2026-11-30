@@ -2,7 +2,10 @@
   "id": "alimony",
   "version": "0.1.0",
   "color": "#C8473A",
-  "title": { "uz": "Aliment", "ru": "Алименты" },
+  "title": {
+    "uz": "Aliment",
+    "ru": "Алименты"
+  },
   "tagline": {
     "uz": "Bolangiz uchun aliment olish va undirish",
     "ru": "Получить и взыскать алименты на ребёнка"
@@ -10,60 +13,135 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "stations": [
-    { "id": "holat", "title": { "uz": "Vaziyat", "ru": "Ситуация" } },
-    { "id": "yol", "title": { "uz": "Yoʻl", "ru": "Путь" } },
-    { "id": "hujjat", "title": { "uz": "Hujjat", "ru": "Документ" } },
-    { "id": "topshirish", "title": { "uz": "Topshirish", "ru": "Подача" } },
-    { "id": "javob", "title": { "uz": "Javob", "ru": "Ответ" } },
-    { "id": "ijro", "title": { "uz": "Ijro", "ru": "Исполнение" } }
+    {
+      "id": "holat",
+      "title": {
+        "uz": "Vaziyat",
+        "ru": "Ситуация"
+      }
+    },
+    {
+      "id": "yol",
+      "title": {
+        "uz": "Yoʻl",
+        "ru": "Путь"
+      }
+    },
+    {
+      "id": "hujjat",
+      "title": {
+        "uz": "Hujjat",
+        "ru": "Документ"
+      }
+    },
+    {
+      "id": "topshirish",
+      "title": {
+        "uz": "Topshirish",
+        "ru": "Подача"
+      }
+    },
+    {
+      "id": "javob",
+      "title": {
+        "uz": "Javob",
+        "ru": "Ответ"
+      }
+    },
+    {
+      "id": "ijro",
+      "title": {
+        "uz": "Ijro",
+        "ru": "Исполнение"
+      }
+    }
   ],
   "entries": [
     {
       "id": "not-paying",
-      "title": { "uz": "Aliment toʻlanmayapti", "ru": "Не платят алименты" },
-      "hint": { "uz": "Sud qarori yoki kelishuv bor, lekin pul kelmayapti", "ru": "Есть решение или соглашение, но деньги не приходят" },
+      "title": {
+        "uz": "Aliment toʻlanmayapti",
+        "ru": "Не платят алименты"
+      },
+      "hint": {
+        "uz": "Sud qarori yoki kelishuv bor, lekin pul kelmayapti",
+        "ru": "Есть решение или соглашение, но деньги не приходят"
+      },
       "start": "q-has-doc"
     },
     {
       "id": "want",
-      "title": { "uz": "Aliment olmoqchiman", "ru": "Хочу получить алименты" },
-      "hint": { "uz": "Hali hech qanday hujjat yoʻq", "ru": "Документов пока нет" },
+      "title": {
+        "uz": "Aliment olmoqchiman",
+        "ru": "Хочу получить алименты"
+      },
+      "hint": {
+        "uz": "Hali hech qanday hujjat yoʻq",
+        "ru": "Документов пока нет"
+      },
       "start": "q-agree"
     },
     {
       "id": "response",
-      "title": { "uz": "Javob keldi, tushunmadim", "ru": "Пришёл ответ, не понимаю" },
-      "hint": { "uz": "Ijrochi yoki suddan xat oldingiz", "ru": "Получили письмо от исполнителя или суда" },
+      "title": {
+        "uz": "Javob keldi, tushunmadim",
+        "ru": "Пришёл ответ, не понимаю"
+      },
+      "hint": {
+        "uz": "Ijrochi yoki suddan xat oldingiz",
+        "ru": "Получили письмо от исполнителя или суда"
+      },
       "start": "q-resp-from"
     }
   ],
   "params": {
     "minimumWage": {
       "value": 1360000,
-      "title": { "uz": "Mehnatga haq toʻlashning eng kam miqdori, 2026-yil 1-sentabrdan", "ru": "Минимальный размер оплаты труда с 1 сентября 2026 года" },
+      "title": {
+        "uz": "Mehnatga haq toʻlashning eng kam miqdori, 2026-yil 1-sentabrdan",
+        "ru": "Минимальный размер оплаты труда с 1 сентября 2026 года"
+      },
       "legalBasisId": "sk-99",
-      "source": { "title": "gov.uz", "url": "https://gov.uz/oz/minenergy/news/view/182987" }
+      "source": {
+        "title": "gov.uz",
+        "url": "https://gov.uz/oz/minenergy/news/view/182987"
+      }
     },
     "minSharePerChild": {
       "value": 0.265,
-      "title": { "uz": "Har bir bola uchun eng kam aliment, EKIHning ulushi", "ru": "Минимум алиментов на каждого ребёнка, доля МРОТ" },
+      "title": {
+        "uz": "Har bir bola uchun eng kam aliment, EKIHning ulushi",
+        "ru": "Минимум алиментов на каждого ребёнка, доля МРОТ"
+      },
       "legalBasisId": "sk-99"
     },
     "averageWage": {
       "value": 6825900,
-      "title": { "uz": "Respublikadagi oʻrtacha oylik ish haqi, 2026-yil yanvar-mart", "ru": "Средняя месячная зарплата по республике, январь-март 2026" },
+      "title": {
+        "uz": "Respublikadagi oʻrtacha oylik ish haqi, 2026-yil yanvar-mart",
+        "ru": "Средняя месячная зарплата по республике, январь-март 2026"
+      },
       "legalBasisId": "sk-140",
-      "source": { "title": "stat.uz", "url": "https://stat.uz/img/news/ish-haqi--uz-_p52426.pdf" }
+      "source": {
+        "title": "stat.uz",
+        "url": "https://stat.uz/img/news/ish-haqi--uz-_p52426.pdf"
+      }
     },
     "penaltyPerDay": {
       "value": 0.001,
-      "title": { "uz": "Kechiktirilgan har bir kun uchun neustoyka", "ru": "Неустойка за каждый день просрочки" },
+      "title": {
+        "uz": "Kechiktirilgan har bir kun uchun neustoyka",
+        "ru": "Неустойка за каждый день просрочки"
+      },
       "legalBasisId": "sk-142"
     }
   },
   "authorities": {
     "bpi-district": {
-      "name": { "uz": "Majburiy ijro byurosining tuman (shahar) boʻlimi", "ru": "Районный (городской) отдел Бюро принудительного исполнения" },
+      "name": {
+        "uz": "Majburiy ijro byurosining tuman (shahar) boʻlimi",
+        "ru": "Районный (городской) отдел Бюро принудительного исполнения"
+      },
       "howToSubmit": {
         "uz": "Arizani yashash joyingiz yoki qarzdor yashaydigan joydagi boʻlimga shaxsan yoki pochta orqali topshiring. Ish holati va ijrochi kontaktlarini MIB.UZ ilovasida koʻrish mumkin.",
         "ru": "Подайте заявление в отдел по месту жительства должника лично или почтой. Статус производства и контакты исполнителя видны в приложении MIB.UZ."
@@ -71,7 +149,10 @@
       "onlineUrl": "https://mib.uz"
     },
     "bpi-higher": {
-      "name": { "uz": "Majburiy ijro byurosining yuqori turuvchi boshqarmasi yoki maʼmuriy sud", "ru": "Вышестоящее управление Бюро принудительного исполнения или административный суд" },
+      "name": {
+        "uz": "Majburiy ijro byurosining yuqori turuvchi boshqarmasi yoki maʼmuriy sud",
+        "ru": "Вышестоящее управление Бюро принудительного исполнения или административный суд"
+      },
       "howToSubmit": {
         "uz": "Shikoyatni viloyat (Toshkent shahar) boshqarmasiga yoki ijrochi joylashgan hududdagi maʼmuriy sudga yuboring.",
         "ru": "Направьте жалобу в областное (городское) управление БПИ или в административный суд по месту нахождения исполнителя."
@@ -79,7 +160,10 @@
       "onlineUrl": "https://mib.uz"
     },
     "court-civil": {
-      "name": { "uz": "Fuqarolik ishlari boʻyicha tumanlararo (tuman, shahar) sud", "ru": "Межрайонный (районный, городской) суд по гражданским делам" },
+      "name": {
+        "uz": "Fuqarolik ishlari boʻyicha tumanlararo (tuman, shahar) sud",
+        "ru": "Межрайонный (районный, городской) суд по гражданским делам"
+      },
       "howToSubmit": {
         "uz": "Arizani javobgar yashaydigan joydagi yoki oʻz yashash joyingizdagi sudga bering. Elektron shaklda cabinet.sud.uz orqali yuborish mumkin.",
         "ru": "Подайте заявление в суд по месту жительства ответчика или по своему месту жительства. Электронно - через cabinet.sud.uz."
@@ -87,7 +171,10 @@
       "onlineUrl": "https://cabinet.sud.uz"
     },
     "notary": {
-      "name": { "uz": "Notarius", "ru": "Нотариус" },
+      "name": {
+        "uz": "Notarius",
+        "ru": "Нотариус"
+      },
       "howToSubmit": {
         "uz": "Ikkala ota-ona pasport va bolaning tugʻilganlik haqidagi guvohnomasi bilan birga notariusga keladi.",
         "ru": "Оба родителя приходят к нотариусу с паспортами и свидетельством о рождении ребёнка."
@@ -96,114 +183,350 @@
   },
   "documents": {
     "bpi-accept": {
-      "title": { "uz": "Ijro hujjatini ijroga qabul qilish toʻgʻrisida ariza", "ru": "Заявление о принятии исполнительного документа к исполнению" },
-      "addressee": { "uz": "Majburiy ijro byurosi [tuman] boʻlimi boshligʻiga", "ru": "Начальнику [районного] отдела Бюро принудительного исполнения" },
+      "title": {
+        "uz": "Ijro hujjatini ijroga qabul qilish toʻgʻrisida ariza",
+        "ru": "Заявление о принятии исполнительного документа к исполнению"
+      },
+      "addressee": {
+        "uz": "Majburiy ijro byurosi [district|tuman] boʻlimi boshligʻiga",
+        "ru": "Начальнику [district|районного] отдела Бюро принудительного исполнения"
+      },
       "body": {
-        "uz": "Men, [F.I.Sh.], [manzil] manzilida yashovchi, [sud nomi]ning [sana]dagi [raqam]-sonli ijro hujjatiga asosan voyaga yetmagan farzandim [bolaning F.I.Sh.] taʼminoti uchun [qarzdorning F.I.Sh.]dan aliment undiruvchisiman.\n\nQarzdor alimentni ixtiyoriy ravishda toʻlamayapti. «Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonunning 23-moddasiga muvofiq ilova qilingan ijro hujjatini ijroga qabul qilib, ijro ishini qoʻzgʻatishingizni soʻrayman.\n\nQarzdorning maʼlum ish joyi va daromad manbalari: [maʼlumot].",
-        "ru": "Я, [Ф.И.О.], проживающая по адресу [адрес], являюсь взыскателем алиментов на содержание несовершеннолетнего ребёнка [Ф.И.О. ребёнка] с [Ф.И.О. должника] на основании исполнительного документа [наименование суда] от [дата] № [номер].\n\nДолжник добровольно алименты не уплачивает. На основании статьи 23 Закона «Об исполнении судебных актов и актов иных органов» прошу принять прилагаемый исполнительный документ к исполнению и возбудить исполнительное производство.\n\nИзвестные место работы и источники дохода должника: [сведения]."
+        "uz": "Men, [fio|F.I.Sh.], [address|manzil] manzilida yashovchi, [court|sud nomi]ning [docDate|sana]dagi [docNo|raqam]-sonli ijro hujjatiga asosan voyaga yetmagan farzandim [child|bolaning F.I.Sh.] taʼminoti uchun [debtor|qarzdorning F.I.Sh.]dan aliment undiruvchisiman.\n\nQarzdor alimentni ixtiyoriy ravishda toʻlamayapti. «Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonunning 23-moddasiga muvofiq ilova qilingan ijro hujjatini ijroga qabul qilib, ijro ishini qoʻzgʻatishingizni soʻrayman.\n\nQarzdorning maʼlum ish joyi va daromad manbalari: [debtorInfo|maʼlumot].",
+        "ru": "Я, [fio|Ф.И.О.], проживающая по адресу [address|адрес], являюсь взыскателем алиментов на содержание несовершеннолетнего ребёнка [child|Ф.И.О. ребёнка] с [debtor|Ф.И.О. должника] на основании исполнительного документа [court|наименование суда] от [docDate|дата] № [docNo|номер].\n\nДолжник добровольно алименты не уплачивает. На основании статьи 23 Закона «Об исполнении судебных актов и актов иных органов» прошу принять прилагаемый исполнительный документ к исполнению и возбудить исполнительное производство.\n\nИзвестные место работы и источники дохода должника: [debtorInfo|сведения]."
       },
       "attachments": [
-        { "uz": "Ijro hujjati asli", "ru": "Подлинник исполнительного документа" },
-        { "uz": "Pasport nusxasi", "ru": "Копия паспорта" },
-        { "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi nusxasi", "ru": "Копия свидетельства о рождении ребёнка" }
+        {
+          "uz": "Ijro hujjati asli",
+          "ru": "Подлинник исполнительного документа"
+        },
+        {
+          "uz": "Pasport nusxasi",
+          "ru": "Копия паспорта"
+        },
+        {
+          "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi nusxasi",
+          "ru": "Копия свидетельства о рождении ребёнка"
+        }
       ]
     },
     "officer-request": {
-      "title": { "uz": "Aliment qarzini aniqlash va choralar koʻrish toʻgʻrisida ariza", "ru": "Заявление об определении задолженности по алиментам и применении мер" },
-      "addressee": { "uz": "Majburiy ijro byurosi [tuman] boʻlimi davlat ijrochisi [F.I.Sh.]ga", "ru": "Государственному исполнителю [районного] отдела Бюро принудительного исполнения [Ф.И.О.]" },
+      "title": {
+        "uz": "Aliment qarzini aniqlash va choralar koʻrish toʻgʻrisida ariza",
+        "ru": "Заявление об определении задолженности по алиментам и применении мер"
+      },
+      "addressee": {
+        "uz": "Majburiy ijro byurosi [district|tuman] boʻlimi davlat ijrochisi [officer|ijrochi F.I.Sh.]ga",
+        "ru": "Государственному исполнителю [district|районного] отдела Бюро принудительного исполнения [officer|Ф.И.О. исполнителя]"
+      },
       "body": {
-        "uz": "Ijro ishi № [raqam] boʻyicha qarzdor [qarzdorning F.I.Sh.] {{monthsUnpaid}} oydan beri aliment toʻlamayapti. Mening hisobimga koʻra qarz {{debt}}, Oila kodeksining 142-moddasi boʻyicha neustoyka taxminan {{penalty}}.\n\nOila kodeksining 140-moddasiga muvofiq qarz miqdorini aniqlab, qaror chiqarishingizni soʻrayman. Shuningdek, qarzdorning daromadi va mol-mulkini aniqlash, kerak boʻlsa uni qidiruvga berish (Qonunning 42-moddasi) va qonunda nazarda tutilgan boshqa choralarni koʻrishingizni soʻrayman.\n\nAriza natijasini yozma ravishda maʼlum qilishingizni soʻrayman.",
-        "ru": "По исполнительному производству № [номер] должник [Ф.И.О. должника] не уплачивает алименты {{monthsUnpaid}} мес. По моему расчёту задолженность составляет {{debt}}, неустойка по статье 142 Семейного кодекса - около {{penalty}}.\n\nНа основании статьи 140 Семейного кодекса прошу определить размер задолженности и вынести постановление. Также прошу установить доходы и имущество должника, при необходимости объявить его в розыск (статья 42 Закона) и применить иные меры, предусмотренные законом.\n\nО результатах рассмотрения прошу сообщить письменно."
+        "uz": "Ijro ishi № [caseNo|raqam] boʻyicha qarzdor [debtor|qarzdorning F.I.Sh.] {{monthsUnpaid}} oydan beri aliment toʻlamayapti. Mening hisobimga koʻra qarz {{debt}}, Oila kodeksining 142-moddasi boʻyicha neustoyka taxminan {{penalty}}.\n\nOila kodeksining 140-moddasiga muvofiq qarz miqdorini aniqlab, qaror chiqarishingizni soʻrayman. Shuningdek, qarzdorning daromadi va mol-mulkini aniqlash, kerak boʻlsa uni qidiruvga berish (Qonunning 42-moddasi) va qonunda nazarda tutilgan boshqa choralarni koʻrishingizni soʻrayman.\n\nAriza natijasini yozma ravishda maʼlum qilishingizni soʻrayman.",
+        "ru": "По исполнительному производству № [caseNo|номер] должник [debtor|Ф.И.О. должника] не уплачивает алименты {{monthsUnpaid}} мес. По моему расчёту задолженность составляет {{debt}}, неустойка по статье 142 Семейного кодекса - около {{penalty}}.\n\nНа основании статьи 140 Семейного кодекса прошу определить размер задолженности и вынести постановление. Также прошу установить доходы и имущество должника, при необходимости объявить его в розыск (статья 42 Закона) и применить иные меры, предусмотренные законом.\n\nО результатах рассмотрения прошу сообщить письменно."
       },
       "attachments": [
-        { "uz": "Toʻlovlar yoʻqligini koʻrsatuvchi bank koʻchirmasi", "ru": "Банковская выписка об отсутствии поступлений" },
-        { "uz": "Pasport nusxasi", "ru": "Копия паспорта" }
+        {
+          "uz": "Toʻlovlar yoʻqligini koʻrsatuvchi bank koʻchirmasi",
+          "ru": "Банковская выписка об отсутствии поступлений"
+        },
+        {
+          "uz": "Pasport nusxasi",
+          "ru": "Копия паспорта"
+        }
       ]
     },
     "inaction-complaint": {
-      "title": { "uz": "Davlat ijrochisining harakatsizligi ustidan shikoyat", "ru": "Жалоба на бездействие государственного исполнителя" },
-      "addressee": { "uz": "Majburiy ijro byurosi [viloyat] boshqarmasi boshligʻiga", "ru": "Начальнику [областного] управления Бюро принудительного исполнения" },
+      "title": {
+        "uz": "Davlat ijrochisining harakatsizligi ustidan shikoyat",
+        "ru": "Жалоба на бездействие государственного исполнителя"
+      },
+      "addressee": {
+        "uz": "Majburiy ijro byurosi [region|viloyat] boshqarmasi boshligʻiga",
+        "ru": "Начальнику [region|областного] управления Бюро принудительного исполнения"
+      },
       "body": {
-        "uz": "Men [sana] kuni ijro ishi № [raqam] boʻyicha davlat ijrochisi [F.I.Sh.]ga aliment qarzini aniqlash va choralar koʻrish haqida ariza berdim. «Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida»gi Qonunning 28-moddasida belgilangan muddat oʻtdi, lekin javob olmadim va qarz {{debt}} miqdorida saqlanib qolmoqda.\n\n«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonunning 86¹-moddasiga asosan ijrochining harakatsizligini tekshirishingizni, uni qonunga xilof deb topishingizni va ijro choralarini koʻrishni topshirishingizni soʻrayman.",
-        "ru": "[Дата] я подала государственному исполнителю [Ф.И.О.] по исполнительному производству № [номер] заявление об определении задолженности и применении мер. Срок, установленный статьёй 28 Закона «Об обращениях физических и юридических лиц», истёк, ответа я не получила, задолженность в размере {{debt}} сохраняется.\n\nНа основании статьи 86¹ Закона «Об исполнении судебных актов и актов иных органов» прошу проверить бездействие исполнителя, признать его незаконным и обязать принять меры исполнения."
+        "uz": "Men [appliedAt|sana] kuni ijro ishi № [caseNo|raqam] boʻyicha davlat ijrochisi [officer|ijrochi F.I.Sh.]ga aliment qarzini aniqlash va choralar koʻrish haqida ariza berdim. «Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida»gi Qonunning 28-moddasida belgilangan muddat oʻtdi, lekin javob olmadim va qarz {{debt}} miqdorida saqlanib qolmoqda.\n\n«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonunning 86¹-moddasiga asosan ijrochining harakatsizligini tekshirishingizni, uni qonunga xilof deb topishingizni va ijro choralarini koʻrishni topshirishingizni soʻrayman.",
+        "ru": "[appliedAt|Дата] я подала государственному исполнителю [officer|Ф.И.О. исполнителя] по исполнительному производству № [caseNo|номер] заявление об определении задолженности и применении мер. Срок, установленный статьёй 28 Закона «Об обращениях физических и юридических лиц», истёк, ответа я не получила, задолженность в размере {{debt}} сохраняется.\n\nНа основании статьи 86¹ Закона «Об исполнении судебных актов и актов иных органов» прошу проверить бездействие исполнителя, признать его незаконным и обязать принять меры исполнения."
       },
       "attachments": [
-        { "uz": "Ijrochiga berilgan ariza nusxasi va topshirilgan sana belgisi", "ru": "Копия заявления исполнителю с отметкой о дате подачи" }
+        {
+          "uz": "Ijrochiga berilgan ariza nusxasi va topshirilgan sana belgisi",
+          "ru": "Копия заявления исполнителю с отметкой о дате подачи"
+        }
       ]
     },
     "court-order": {
-      "title": { "uz": "Aliment undirish toʻgʻrisida sud buyrugʻi berish haqida ariza", "ru": "Заявление о выдаче судебного приказа о взыскании алиментов" },
-      "addressee": { "uz": "[Tuman] fuqarolik ishlari boʻyicha tumanlararo sudiga", "ru": "В [районный] межрайонный суд по гражданским делам" },
+      "title": {
+        "uz": "Aliment undirish toʻgʻrisida sud buyrugʻi berish haqida ariza",
+        "ru": "Заявление о выдаче судебного приказа о взыскании алиментов"
+      },
+      "addressee": {
+        "uz": "[districtNom|Tuman] fuqarolik ishlari boʻyicha tumanlararo sudiga",
+        "ru": "В [districtNom|районный] межрайонный суд по гражданским делам"
+      },
       "body": {
-        "uz": "Undiruvchi: [F.I.Sh., manzil]. Qarzdor: [F.I.Sh., manzil, ish joyi].\n\nQarzdor voyaga yetmagan farzandim [bolaning F.I.Sh., tugʻilgan sanasi]ning otasi (onasi) hisoblanadi, otalik boʻyicha nizo yoʻq. U bolani taʼminlashda ishtirok etmayapti, aliment toʻlash toʻgʻrisida kelishuv yoʻq.\n\nOila kodeksining 96, 99 va 136-moddalariga asosan qarzdordan bola taʼminoti uchun har oyda ish haqi va boshqa daromadining [1/4] qismi miqdorida, lekin har bir bola uchun eng kam ish haqining 26,5 foizidan kam boʻlmagan miqdorda aliment undirish toʻgʻrisida sud buyrugʻi berishingizni soʻrayman.\n\n«Davlat boji toʻgʻrisida»gi Qonunning 8-moddasiga asosan davlat bojidan ozodman.",
-        "ru": "Взыскатель: [Ф.И.О., адрес]. Должник: [Ф.И.О., адрес, место работы].\n\nДолжник является отцом (матерью) моего несовершеннолетнего ребёнка [Ф.И.О. ребёнка, дата рождения], спора об отцовстве нет. Он не участвует в содержании ребёнка, соглашения об уплате алиментов нет.\n\nНа основании статей 96, 99 и 136 Семейного кодекса прошу выдать судебный приказ о взыскании с должника алиментов на содержание ребёнка ежемесячно в размере [1/4] заработка и иного дохода, но не менее 26,5 процента минимального размера оплаты труда на каждого ребёнка.\n\nОт уплаты государственной пошлины освобождена на основании статьи 8 Закона «О государственной пошлине»."
+        "uz": "Undiruvchi: [fioAddress|F.I.Sh., manzil]. Qarzdor: [debtorFull|F.I.Sh., manzil, ish joyi].\n\nQarzdor voyaga yetmagan farzandim [childFull|bolaning F.I.Sh., tugʻilgan sanasi]ning otasi (onasi) hisoblanadi, otalik boʻyicha nizo yoʻq. U bolani taʼminlashda ishtirok etmayapti, aliment toʻlash toʻgʻrisida kelishuv yoʻq.\n\nOila kodeksining 96, 99 va 136-moddalariga asosan qarzdordan bola taʼminoti uchun har oyda ish haqi va boshqa daromadining [share|1/4] qismi miqdorida, lekin har bir bola uchun eng kam ish haqining 26,5 foizidan kam boʻlmagan miqdorda aliment undirish toʻgʻrisida sud buyrugʻi berishingizni soʻrayman.\n\n«Davlat boji toʻgʻrisida»gi Qonunning 8-moddasiga asosan davlat bojidan ozodman.",
+        "ru": "Взыскатель: [fioAddress|Ф.И.О., адрес]. Должник: [debtorFull|Ф.И.О., адрес, место работы].\n\nДолжник является отцом (матерью) моего несовершеннолетнего ребёнка [childFull|Ф.И.О. ребёнка, дата рождения], спора об отцовстве нет. Он не участвует в содержании ребёнка, соглашения об уплате алиментов нет.\n\nНа основании статей 96, 99 и 136 Семейного кодекса прошу выдать судебный приказ о взыскании с должника алиментов на содержание ребёнка ежемесячно в размере [share|1/4] заработка и иного дохода, но не менее 26,5 процента минимального размера оплаты труда на каждого ребёнка.\n\nОт уплаты государственной пошлины освобождена на основании статьи 8 Закона «О государственной пошлине»."
       },
       "attachments": [
-        { "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi nusxasi", "ru": "Копия свидетельства о рождении ребёнка" },
-        { "uz": "Nikoh yoki ajrim haqidagi guvohnoma nusxasi, boʻlsa", "ru": "Копия свидетельства о браке или разводе, если есть" },
-        { "uz": "Yashash joyi haqida maʼlumotnoma", "ru": "Справка о месте жительства" }
+        {
+          "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi nusxasi",
+          "ru": "Копия свидетельства о рождении ребёнка"
+        },
+        {
+          "uz": "Nikoh yoki ajrim haqidagi guvohnoma nusxasi, boʻlsa",
+          "ru": "Копия свидетельства о браке или разводе, если есть"
+        },
+        {
+          "uz": "Yashash joyi haqida maʼlumotnoma",
+          "ru": "Справка о месте жительства"
+        }
       ]
     },
     "notary-agreement": {
-      "title": { "uz": "Aliment toʻlash toʻgʻrisidagi kelishuv loyihasi", "ru": "Проект соглашения об уплате алиментов" },
-      "addressee": { "uz": "Notarial tasdiqlash uchun", "ru": "Для нотариального удостоверения" },
+      "title": {
+        "uz": "Aliment toʻlash toʻgʻrisidagi kelishuv loyihasi",
+        "ru": "Проект соглашения об уплате алиментов"
+      },
+      "addressee": {
+        "uz": "Notarial tasdiqlash uchun",
+        "ru": "Для нотариального удостоверения"
+      },
       "body": {
-        "uz": "[Toʻlovchining F.I.Sh.] (keyingi oʻrinlarda «Toʻlovchi») va [oluvchining F.I.Sh.] (keyingi oʻrinlarda «Oluvchi») Oila kodeksining 130-131-moddalariga asosan quyidagilar haqida kelishdilar:\n\n1. Toʻlovchi voyaga yetmagan [bolaning F.I.Sh.] taʼminoti uchun har oyning [kun]-sanasigacha [summa yoki daromad ulushi] miqdorida aliment toʻlaydi.\n2. Kelishilgan miqdor sud undirishi mumkin boʻlgan miqdordan kam boʻlmaydi.\n3. Toʻlov Oluvchining [bank kartasi] hisobiga oʻtkaziladi.\n4. Kelishuv bajarilmasa, Oluvchi uning asosida olingan ijro hujjatini Majburiy ijro byurosiga taqdim etadi.",
-        "ru": "[Ф.И.О. плательщика] (далее «Плательщик») и [Ф.И.О. получателя] (далее «Получатель») на основании статей 130-131 Семейного кодекса договорились о следующем:\n\n1. Плательщик уплачивает алименты на содержание несовершеннолетнего [Ф.И.О. ребёнка] ежемесячно до [число] числа в размере [сумма или доля дохода].\n2. Согласованный размер не ниже размера, который мог бы взыскать суд.\n3. Платёж переводится на [банковскую карту] Получателя.\n4. При неисполнении соглашения Получатель предъявляет выданный по нему исполнительный документ в Бюро принудительного исполнения."
+        "uz": "[debtor|Toʻlovchining F.I.Sh.] (keyingi oʻrinlarda «Toʻlovchi») va [fio|oluvchining F.I.Sh.] (keyingi oʻrinlarda «Oluvchi») Oila kodeksining 130-131-moddalariga asosan quyidagilar haqida kelishdilar:\n\n1. Toʻlovchi voyaga yetmagan [child|bolaning F.I.Sh.] taʼminoti uchun har oyning [payday|kun]-sanasigacha [amount|summa yoki daromad ulushi] miqdorida aliment toʻlaydi.\n2. Kelishilgan miqdor sud undirishi mumkin boʻlgan miqdordan kam boʻlmaydi.\n3. Toʻlov Oluvchining [card|bank kartasi] hisobiga oʻtkaziladi.\n4. Kelishuv bajarilmasa, Oluvchi uning asosida olingan ijro hujjatini Majburiy ijro byurosiga taqdim etadi.",
+        "ru": "[debtor|Ф.И.О. плательщика] (далее «Плательщик») и [fio|Ф.И.О. получателя] (далее «Получатель») на основании статей 130-131 Семейного кодекса договорились о следующем:\n\n1. Плательщик уплачивает алименты на содержание несовершеннолетнего [child|Ф.И.О. ребёнка] ежемесячно до [payday|число] числа в размере [amount|сумма или доля дохода].\n2. Согласованный размер не ниже размера, который мог бы взыскать суд.\n3. Платёж переводится на [card|банковскую карту] Получателя.\n4. При неисполнении соглашения Получатель предъявляет выданный по нему исполнительный документ в Бюро принудительного исполнения."
       },
       "attachments": [
-        { "uz": "Ikkala tomonning pasporti", "ru": "Паспорта обеих сторон" },
-        { "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi", "ru": "Свидетельство о рождении ребёнка" }
+        {
+          "uz": "Ikkala tomonning pasporti",
+          "ru": "Паспорта обеих сторон"
+        },
+        {
+          "uz": "Bolaning tugʻilganlik haqidagi guvohnomasi",
+          "ru": "Свидетельство о рождении ребёнка"
+        }
       ]
     }
   },
   "legalBasis": {
-    "sk-96": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "96", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "sk-99": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "99", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "sk-131": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "130-131", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "sk-136": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "136", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "sk-140": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "140", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "sk-142": { "act": { "uz": "Oila kodeksi", "ru": "Семейный кодекс" }, "article": "142", "lexUrl": "https://lex.uz/docs/-104720", "checkedAt": "2026-11-30" },
-    "boj-8": { "act": { "uz": "«Davlat boji toʻgʻrisida»gi Qonun", "ru": "Закон «О государственной пошлине»" }, "article": "8", "lexUrl": "https://lex.uz/uz/search/all?query=Davlat%20boji%20to%CA%BBg%CA%BBrisida", "checkedAt": "2026-11-30" },
-    "ijro-23": { "act": { "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun", "ru": "Закон «Об исполнении судебных актов и актов иных органов»" }, "article": "23", "lexUrl": "https://lex.uz/docs/13896", "checkedAt": "2026-11-30" },
-    "ijro-42": { "act": { "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun", "ru": "Закон «Об исполнении судебных актов и актов иных органов»" }, "article": "42", "lexUrl": "https://lex.uz/docs/13896", "checkedAt": "2026-11-30" },
-    "ijro-86-1": { "act": { "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun", "ru": "Закон «Об исполнении судебных актов и актов иных органов»" }, "article": "86¹", "lexUrl": "https://lex.uz/docs/13896", "checkedAt": "2026-11-30" },
-    "murojaat-28": { "act": { "uz": "«Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida»gi Qonun", "ru": "Закон «Об обращениях физических и юридических лиц»" }, "article": "28", "lexUrl": "https://lex.uz/docs/3336171", "checkedAt": "2026-11-30" },
-    "vm-427": { "act": { "uz": "Vazirlar Mahkamasining 03.08.2022 yildagi 427-son qarori", "ru": "Постановление Кабинета Министров от 03.08.2022 № 427" }, "article": "Nizom 6, 12, 17", "lexUrl": "https://lex.uz/docs/6141398", "checkedAt": "2026-11-30" }
+    "sk-96": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "96",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "sk-99": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "99",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "sk-131": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "130-131",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "sk-136": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "136",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "sk-140": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "140",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "sk-142": {
+      "act": {
+        "uz": "Oila kodeksi",
+        "ru": "Семейный кодекс"
+      },
+      "article": "142",
+      "lexUrl": "https://lex.uz/docs/-104720",
+      "checkedAt": "2026-11-30"
+    },
+    "boj-8": {
+      "act": {
+        "uz": "«Davlat boji toʻgʻrisida»gi Qonun",
+        "ru": "Закон «О государственной пошлине»"
+      },
+      "article": "8",
+      "lexUrl": "https://lex.uz/uz/search/all?query=Davlat%20boji%20to%CA%BBg%CA%BBrisida",
+      "checkedAt": "2026-11-30"
+    },
+    "ijro-23": {
+      "act": {
+        "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun",
+        "ru": "Закон «Об исполнении судебных актов и актов иных органов»"
+      },
+      "article": "23",
+      "lexUrl": "https://lex.uz/docs/13896",
+      "checkedAt": "2026-11-30"
+    },
+    "ijro-42": {
+      "act": {
+        "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun",
+        "ru": "Закон «Об исполнении судебных актов и актов иных органов»"
+      },
+      "article": "42",
+      "lexUrl": "https://lex.uz/docs/13896",
+      "checkedAt": "2026-11-30"
+    },
+    "ijro-86-1": {
+      "act": {
+        "uz": "«Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida»gi Qonun",
+        "ru": "Закон «Об исполнении судебных актов и актов иных органов»"
+      },
+      "article": "86¹",
+      "lexUrl": "https://lex.uz/docs/13896",
+      "checkedAt": "2026-11-30"
+    },
+    "murojaat-28": {
+      "act": {
+        "uz": "«Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida»gi Qonun",
+        "ru": "Закон «Об обращениях физических и юридических лиц»"
+      },
+      "article": "28",
+      "lexUrl": "https://lex.uz/docs/3336171",
+      "checkedAt": "2026-11-30"
+    },
+    "vm-427": {
+      "act": {
+        "uz": "Vazirlar Mahkamasining 03.08.2022 yildagi 427-son qarori",
+        "ru": "Постановление Кабинета Министров от 03.08.2022 № 427"
+      },
+      "article": "Nizom 6, 12, 17",
+      "lexUrl": "https://lex.uz/docs/6141398",
+      "checkedAt": "2026-11-30"
+    }
   },
   "nodes": [
     {
       "id": "q-has-doc",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Aliment haqida qanday hujjatingiz bor?", "ru": "Какой документ об алиментах у вас есть?" },
+      "title": {
+        "uz": "Aliment haqida qanday hujjatingiz bor?",
+        "ru": "Какой документ об алиментах у вас есть?"
+      },
       "options": [
-        { "id": "court", "label": { "uz": "Sud qarori yoki sud buyrugʻi", "ru": "Решение суда или судебный приказ" }, "set": { "hasDoc": "court" }, "to": "q-bpi" },
-        { "id": "notary", "label": { "uz": "Notarial kelishuv", "ru": "Нотариальное соглашение" }, "set": { "hasDoc": "notary" }, "to": "q-bpi" },
-        { "id": "none", "label": { "uz": "Hujjat yoʻq", "ru": "Документа нет" }, "to": "q-agree" }
+        {
+          "id": "court",
+          "label": {
+            "uz": "Sud qarori yoki sud buyrugʻi",
+            "ru": "Решение суда или судебный приказ"
+          },
+          "set": {
+            "hasDoc": "court"
+          },
+          "to": "q-bpi"
+        },
+        {
+          "id": "notary",
+          "label": {
+            "uz": "Notarial kelishuv",
+            "ru": "Нотариальное соглашение"
+          },
+          "set": {
+            "hasDoc": "notary"
+          },
+          "to": "q-bpi"
+        },
+        {
+          "id": "none",
+          "label": {
+            "uz": "Hujjat yoʻq",
+            "ru": "Документа нет"
+          },
+          "to": "q-agree"
+        }
       ]
     },
     {
       "id": "q-bpi",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Majburiy ijro byurosida ijro ishi ochilganmi?", "ru": "В Бюро принудительного исполнения открыто производство?" },
-      "body": { "uz": "Buni MIB.UZ ilovasida yoki mib.uz saytida tekshirish mumkin.", "ru": "Это можно проверить в приложении MIB.UZ или на сайте mib.uz." },
+      "title": {
+        "uz": "Majburiy ijro byurosida ijro ishi ochilganmi?",
+        "ru": "В Бюро принудительного исполнения открыто производство?"
+      },
+      "body": {
+        "uz": "Buni MIB.UZ ilovasida yoki mib.uz saytida tekshirish mumkin.",
+        "ru": "Это можно проверить в приложении MIB.UZ или на сайте mib.uz."
+      },
       "options": [
-        { "id": "yes", "label": { "uz": "Ha, ochilgan", "ru": "Да, открыто" }, "to": "q-months" },
-        { "id": "no", "label": { "uz": "Yoʻq, hujjat hali qoʻlimda", "ru": "Нет, документ у меня на руках" }, "to": "act-bpi-accept" },
-        { "id": "unknown", "label": { "uz": "Bilmayman", "ru": "Не знаю" }, "to": "q-check-mib" }
+        {
+          "id": "yes",
+          "label": {
+            "uz": "Ha, ochilgan",
+            "ru": "Да, открыто"
+          },
+          "to": "q-months"
+        },
+        {
+          "id": "no",
+          "label": {
+            "uz": "Yoʻq, hujjat hali qoʻlimda",
+            "ru": "Нет, документ у меня на руках"
+          },
+          "to": "act-bpi-accept"
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "uz": "Bilmayman",
+            "ru": "Не знаю"
+          },
+          "to": "q-check-mib"
+        }
       ]
     },
     {
       "id": "q-check-mib",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "MIB.UZ da tekshirib koʻring", "ru": "Проверьте в MIB.UZ" },
-      "body": { "uz": "Ilovaga telefon raqamingiz va pasport maʼlumotlaringiz bilan kiring. «Ijro hujjatlari» boʻlimida ish raqami va ijrochi kontaktlari koʻrinadi. Toʻlovlarni ham shu yerda kuzatasiz.", "ru": "Войдите в приложение по номеру телефона и паспорту. В разделе исполнительных документов видны номер производства и контакты исполнителя. Платежи тоже отслеживаются там." },
+      "title": {
+        "uz": "MIB.UZ da tekshirib koʻring",
+        "ru": "Проверьте в MIB.UZ"
+      },
+      "body": {
+        "uz": "Ilovaga telefon raqamingiz va pasport maʼlumotlaringiz bilan kiring. «Ijro hujjatlari» boʻlimida ish raqami va ijrochi kontaktlari koʻrinadi. Toʻlovlarni ham shu yerda kuzatasiz.",
+        "ru": "Войдите в приложение по номеру телефона и паспорту. В разделе исполнительных документов видны номер производства и контакты исполнителя. Платежи тоже отслеживаются там."
+      },
       "options": [
-        { "id": "found", "label": { "uz": "Ish bor", "ru": "Производство есть" }, "to": "q-months" },
-        { "id": "missing", "label": { "uz": "Ish yoʻq", "ru": "Производства нет" }, "to": "act-bpi-accept" }
+        {
+          "id": "found",
+          "label": {
+            "uz": "Ish bor",
+            "ru": "Производство есть"
+          },
+          "to": "q-months"
+        },
+        {
+          "id": "missing",
+          "label": {
+            "uz": "Ish yoʻq",
+            "ru": "Производства нет"
+          },
+          "to": "act-bpi-accept"
+        }
       ]
     },
     {
@@ -213,19 +536,49 @@
       "field": "monthsUnpaid",
       "min": 1,
       "max": 120,
-      "unit": { "uz": "oy", "ru": "мес." },
-      "title": { "uz": "Necha oydan beri aliment kelmayapti?", "ru": "Сколько месяцев не приходят алименты?" },
-      "body": { "uz": "Taxminiy son yetarli. Aniq qarzni ijrochi hisoblaydi.", "ru": "Достаточно примерного числа. Точный долг определит исполнитель." },
+      "unit": {
+        "uz": "oy",
+        "ru": "мес."
+      },
+      "title": {
+        "uz": "Necha oydan beri aliment kelmayapti?",
+        "ru": "Сколько месяцев не приходят алименты?"
+      },
+      "body": {
+        "uz": "Taxminiy son yetarli. Aniq qarzni ijrochi hisoblaydi.",
+        "ru": "Достаточно примерного числа. Точный долг определит исполнитель."
+      },
       "next": "q-amount-known"
     },
     {
       "id": "q-amount-known",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Hujjatda oylik summa qanday koʻrsatilgan?", "ru": "Как в документе указан размер алиментов?" },
+      "title": {
+        "uz": "Hujjatda oylik summa qanday koʻrsatilgan?",
+        "ru": "Как в документе указан размер алиментов?"
+      },
       "options": [
-        { "id": "fixed", "label": { "uz": "Aniq summa", "ru": "Твёрдая сумма" }, "to": "q-monthly" },
-        { "id": "share", "label": { "uz": "Daromadning ulushi", "ru": "Доля от дохода" }, "hint": { "uz": "1/4, 1/3 yoki 1/2", "ru": "1/4, 1/3 или 1/2" }, "to": "q-children" }
+        {
+          "id": "fixed",
+          "label": {
+            "uz": "Aniq summa",
+            "ru": "Твёрдая сумма"
+          },
+          "to": "q-monthly"
+        },
+        {
+          "id": "share",
+          "label": {
+            "uz": "Daromadning ulushi",
+            "ru": "Доля от дохода"
+          },
+          "hint": {
+            "uz": "1/4, 1/3 yoki 1/2",
+            "ru": "1/4, 1/3 или 1/2"
+          },
+          "to": "q-children"
+        }
       ]
     },
     {
@@ -234,8 +587,14 @@
       "station": "holat",
       "field": "monthlyAmount",
       "min": 1,
-      "unit": { "uz": "soʻm", "ru": "сум" },
-      "title": { "uz": "Oyiga qancha toʻlanishi kerak?", "ru": "Сколько должны платить в месяц?" },
+      "unit": {
+        "uz": "soʻm",
+        "ru": "сум"
+      },
+      "title": {
+        "uz": "Oyiga qancha toʻlanishi kerak?",
+        "ru": "Сколько должны платить в месяц?"
+      },
       "next": "calc-debt"
     },
     {
@@ -245,18 +604,51 @@
       "field": "children",
       "min": 1,
       "max": 12,
-      "unit": { "uz": "bola", "ru": "детей" },
-      "title": { "uz": "Aliment necha bola uchun?", "ru": "На скольких детей алименты?" },
+      "unit": {
+        "uz": "bola",
+        "ru": "детей"
+      },
+      "title": {
+        "uz": "Aliment necha bola uchun?",
+        "ru": "На скольких детей алименты?"
+      },
       "next": "q-income-type"
     },
     {
       "id": "q-income-type",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Toʻlovchining rasmiy daromadi bormi?", "ru": "У плательщика есть официальный доход?" },
+      "title": {
+        "uz": "Toʻlovchining rasmiy daromadi bormi?",
+        "ru": "У плательщика есть официальный доход?"
+      },
       "options": [
-        { "id": "official", "label": { "uz": "Ha, rasmiy ishlaydi", "ru": "Да, работает официально" }, "set": { "incomeType": "official" }, "to": "q-income" },
-        { "id": "unofficial", "label": { "uz": "Yoʻq yoki bilmayman", "ru": "Нет или не знаю" }, "hint": { "uz": "Hisob oʻrtacha ish haqidan qilinadi", "ru": "Расчёт идёт от средней зарплаты" }, "set": { "incomeType": "unofficial" }, "to": "calc-debt" }
+        {
+          "id": "official",
+          "label": {
+            "uz": "Ha, rasmiy ishlaydi",
+            "ru": "Да, работает официально"
+          },
+          "set": {
+            "incomeType": "official"
+          },
+          "to": "q-income"
+        },
+        {
+          "id": "unofficial",
+          "label": {
+            "uz": "Yoʻq yoki bilmayman",
+            "ru": "Нет или не знаю"
+          },
+          "hint": {
+            "uz": "Hisob oʻrtacha ish haqidan qilinadi",
+            "ru": "Расчёт идёт от средней зарплаты"
+          },
+          "set": {
+            "incomeType": "unofficial"
+          },
+          "to": "calc-debt"
+        }
       ]
     },
     {
@@ -265,8 +657,14 @@
       "station": "holat",
       "field": "income",
       "min": 1,
-      "unit": { "uz": "soʻm", "ru": "сум" },
-      "title": { "uz": "Uning oylik daromadi taxminan qancha?", "ru": "Какой у него примерно месячный доход?" },
+      "unit": {
+        "uz": "soʻm",
+        "ru": "сум"
+      },
+      "title": {
+        "uz": "Uning oylik daromadi taxminan qancha?",
+        "ru": "Какой у него примерно месячный доход?"
+      },
       "next": "calc-debt"
     },
     {
@@ -274,31 +672,94 @@
       "kind": "path",
       "station": "yol",
       "calc": "alimonyDebt",
-      "legalBasisIds": ["sk-140", "sk-142"],
-      "title": { "uz": "Qarz taxminan {{debt}}", "ru": "Долг около {{debt}}" },
+      "legalBasisIds": [
+        "sk-140",
+        "sk-142"
+      ],
+      "title": {
+        "uz": "Qarz taxminan {{debt}}",
+        "ru": "Долг около {{debt}}"
+      },
       "body": {
         "uz": "Oyiga {{monthly}}, {{monthsUnpaid}} oy. Kechikish uchun neustoyka yana taxminan {{penalty}}. Endi qarzni undirishni boshlash kerak. Quyidagi yoʻllardan birini tanlang.",
         "ru": "{{monthly}} в месяц, {{monthsUnpaid}} мес. Неустойка за просрочку - ещё около {{penalty}}. Теперь нужно запустить взыскание. Выберите один из путей."
       },
       "options": [
-        { "id": "officer", "recommended": true, "label": { "uz": "Ijrochiga ariza", "ru": "Заявление исполнителю" }, "hint": { "uz": "Qarzni aniqlash, daromad va mulkni izlash, qidiruv", "ru": "Определить долг, найти доход и имущество, объявить розыск" }, "term": { "uz": "Javob 15 kungacha", "ru": "Ответ до 15 дней" }, "to": "act-officer" },
-        { "id": "fund", "label": { "uz": "Aliment toʻlovlari jamgʻarmasi", "ru": "Фонд выплаты алиментов" }, "hint": { "uz": "Qarzdorning daromadi va mulki topilmasa", "ru": "Если у должника не нашли дохода и имущества" }, "to": "q-fund" },
-        { "id": "lawyer", "label": { "uz": "Yuristga topshirish", "ru": "Передать юристу" }, "hint": { "uz": "Qarzdor chet elda yoki mulk boʻyicha nizo", "ru": "Должник за границей или спор об имуществе" }, "to": "spec-lawyer" }
+        {
+          "id": "officer",
+          "recommended": true,
+          "label": {
+            "uz": "Ijrochiga ariza",
+            "ru": "Заявление исполнителю"
+          },
+          "hint": {
+            "uz": "Qarzni aniqlash, daromad va mulkni izlash, qidiruv",
+            "ru": "Определить долг, найти доход и имущество, объявить розыск"
+          },
+          "term": {
+            "uz": "Javob 15 kungacha",
+            "ru": "Ответ до 15 дней"
+          },
+          "to": "act-officer"
+        },
+        {
+          "id": "fund",
+          "label": {
+            "uz": "Aliment toʻlovlari jamgʻarmasi",
+            "ru": "Фонд выплаты алиментов"
+          },
+          "hint": {
+            "uz": "Qarzdorning daromadi va mulki topilmasa",
+            "ru": "Если у должника не нашли дохода и имущества"
+          },
+          "to": "q-fund"
+        },
+        {
+          "id": "lawyer",
+          "label": {
+            "uz": "Yuristga topshirish",
+            "ru": "Передать юристу"
+          },
+          "hint": {
+            "uz": "Qarzdor chet elda yoki mulk boʻyicha nizo",
+            "ru": "Должник за границей или спор об имуществе"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
       "id": "q-fund",
       "kind": "question",
       "station": "yol",
-      "legalBasisIds": ["vm-427"],
-      "title": { "uz": "Jamgʻarma qachon toʻlaydi", "ru": "Когда платит Фонд" },
+      "legalBasisIds": [
+        "vm-427"
+      ],
+      "title": {
+        "uz": "Jamgʻarma qachon toʻlaydi",
+        "ru": "Когда платит Фонд"
+      },
       "body": {
         "uz": "Jamgʻarma qarzdor bolani taʼminlashdan boʻyin tovlagani uchun jinoiy javobgarlikka tortilgan, undirish choralari natija bermagan va daromad yoki mulk topilmagan hollarda toʻlaydi. Toʻlov haqidagi qarorni ariza asosida emas, davlat ijrochisi chiqaradi va pul bank kartangizga tushadi. Shuning uchun avval ijrochiga ariza berish kerak.",
         "ru": "Фонд платит, если должник привлечён к уголовной ответственности за уклонение от содержания ребёнка, меры взыскания не дали результата и доходов или имущества не найдено. Решение о выплате выносит государственный исполнитель, деньги приходят на вашу банковскую карту. Поэтому сначала нужно заявление исполнителю."
       },
       "options": [
-        { "id": "go-officer", "label": { "uz": "Ijrochiga ariza tayyorlash", "ru": "Подготовить заявление исполнителю" }, "to": "act-officer" },
-        { "id": "lawyer", "label": { "uz": "Yurist bilan maslahatlashish", "ru": "Посоветоваться с юристом" }, "to": "spec-lawyer" }
+        {
+          "id": "go-officer",
+          "label": {
+            "uz": "Ijrochiga ariza tayyorlash",
+            "ru": "Подготовить заявление исполнителю"
+          },
+          "to": "act-officer"
+        },
+        {
+          "id": "lawyer",
+          "label": {
+            "uz": "Yurist bilan maslahatlashish",
+            "ru": "Посоветоваться с юристом"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
@@ -307,42 +768,151 @@
       "station": "hujjat",
       "authority": "bpi-district",
       "documentId": "officer-request",
-      "legalBasisIds": ["sk-140", "ijro-42", "murojaat-28"],
-      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Ijrochi javob berishi kerak", "ru": "Исполнитель должен ответить" }, "legalBasisId": "murojaat-28" },
-      "title": { "uz": "Ijrochiga ariza tayyor", "ru": "Заявление исполнителю готово" },
-      "body": { "uz": "Kvadrat qavslar ichidagi joylarni toʻldiring va ikki nusxada chop eting. Ikkinchi nusxaga qabul qilingan sanani yozdirib oling.", "ru": "Заполните места в квадратных скобках и распечатайте в двух экземплярах. На втором попросите поставить дату приёма." },
+      "legalBasisIds": [
+        "sk-140",
+        "ijro-42",
+        "murojaat-28"
+      ],
+      "deadline": {
+        "days": 15,
+        "unit": "calendar",
+        "label": {
+          "uz": "Ijrochi javob berishi kerak",
+          "ru": "Исполнитель должен ответить"
+        },
+        "legalBasisId": "murojaat-28"
+      },
+      "title": {
+        "uz": "Ijrochiga ariza tayyor",
+        "ru": "Заявление исполнителю готово"
+      },
+      "body": {
+        "uz": "Kvadrat qavslar ichidagi joylarni toʻldiring va ikki nusxada chop eting. Ikkinchi nusxaga qabul qilingan sanani yozdirib oling.",
+        "ru": "Заполните места в квадратных скобках и распечатайте в двух экземплярах. На втором попросите поставить дату приёма."
+      },
       "steps": [
-        { "uz": "Ish raqamini va ijrochi ismini MIB.UZ dan oling", "ru": "Номер производства и имя исполнителя возьмите в MIB.UZ" },
-        { "uz": "Toʻlovlar yoʻqligini koʻrsatuvchi bank koʻchirmasini ilova qiling", "ru": "Приложите выписку банка без поступлений" },
-        { "uz": "Boʻlimga shaxsan topshiring yoki buyurtma xat bilan yuboring", "ru": "Отнесите в отдел лично или отправьте заказным письмом" }
+        {
+          "uz": "Ish raqamini va ijrochi ismini MIB.UZ dan oling",
+          "ru": "Номер производства и имя исполнителя возьмите в MIB.UZ"
+        },
+        {
+          "uz": "Toʻlovlar yoʻqligini koʻrsatuvchi bank koʻchirmasini ilova qiling",
+          "ru": "Приложите выписку банка без поступлений"
+        },
+        {
+          "uz": "Boʻlimga shaxsan topshiring yoki buyurtma xat bilan yuboring",
+          "ru": "Отнесите в отдел лично или отправьте заказным письмом"
+        }
       ],
       "options": [
-        { "id": "submitted", "label": { "uz": "Topshirildi", "ru": "Подано" }, "to": "wait-officer" }
+        {
+          "id": "submitted",
+          "label": {
+            "uz": "Topshirildi",
+            "ru": "Подано"
+          },
+          "to": "wait-officer"
+        }
       ]
     },
     {
       "id": "wait-officer",
       "kind": "wait",
       "station": "topshirish",
-      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Javob muddati", "ru": "Срок ответа" }, "legalBasisId": "murojaat-28" },
-      "title": { "uz": "Ijrochi javobini kutyapmiz", "ru": "Ждём ответа исполнителя" },
-      "body": { "uz": "Qonun boʻyicha arizaga 15 kun ichida javob berilishi kerak, qoʻshimcha oʻrganish kerak boʻlsa bir oygacha. Muddat tugaganda biz soʻraymiz: javob keldimi?", "ru": "По закону на заявление отвечают в течение 15 дней, при дополнительном изучении до месяца. Когда срок выйдет, мы спросим: ответили?" },
+      "deadline": {
+        "days": 15,
+        "unit": "calendar",
+        "label": {
+          "uz": "Javob muddati",
+          "ru": "Срок ответа"
+        },
+        "legalBasisId": "murojaat-28"
+      },
+      "title": {
+        "uz": "Ijrochi javobini kutyapmiz",
+        "ru": "Ждём ответа исполнителя"
+      },
+      "body": {
+        "uz": "Qonun boʻyicha arizaga 15 kun ichida javob berilishi kerak, qoʻshimcha oʻrganish kerak boʻlsa bir oygacha. Muddat tugaganda biz soʻraymiz: javob keldimi?",
+        "ru": "По закону на заявление отвечают в течение 15 дней, при дополнительном изучении до месяца. Когда срок выйдет, мы спросим: ответили?"
+      },
       "options": [
-        { "id": "got", "label": { "uz": "Javob keldi", "ru": "Ответ пришёл" }, "to": "resp-officer" },
-        { "id": "silent", "label": { "uz": "Javob yoʻq", "ru": "Ответа нет" }, "set": { "reason": "silence" }, "to": "esc-inaction" }
+        {
+          "id": "got",
+          "label": {
+            "uz": "Javob keldi",
+            "ru": "Ответ пришёл"
+          },
+          "to": "resp-officer"
+        },
+        {
+          "id": "silent",
+          "label": {
+            "uz": "Javob yoʻq",
+            "ru": "Ответа нет"
+          },
+          "set": {
+            "reason": "silence"
+          },
+          "to": "esc-inaction"
+        }
       ]
     },
     {
       "id": "resp-officer",
       "kind": "response",
       "station": "javob",
-      "title": { "uz": "Ijrochi nima deb javob berdi?", "ru": "Что ответил исполнитель?" },
-      "body": { "uz": "Xatdagi asosiy maʼnoni tanlang. Keyingi qadamni shunga qarab tanlaymiz.", "ru": "Выберите главный смысл письма. Следующий шаг подберём по нему." },
+      "title": {
+        "uz": "Ijrochi nima deb javob berdi?",
+        "ru": "Что ответил исполнитель?"
+      },
+      "body": {
+        "uz": "Xatdagi asosiy maʼnoni tanlang. Keyingi qadamni shunga qarab tanlaymiz.",
+        "ru": "Выберите главный смысл письма. Следующий шаг подберём по нему."
+      },
       "options": [
-        { "id": "measures", "label": { "uz": "Choralar koʻrildi", "ru": "Меры приняты" }, "hint": { "uz": "Qarz aniqlandi, ish joyiga yuborildi, qidiruv eʼlon qilindi", "ru": "Долг определён, документ направлен работодателю, объявлен розыск" }, "to": "done-enforcement" },
-        { "id": "docs", "label": { "uz": "Qoʻshimcha hujjat soʻraldi", "ru": "Запросили документы" }, "to": "act-officer" },
-        { "id": "refused", "label": { "uz": "Rad etildi", "ru": "Отказали" }, "set": { "reason": "refusal" }, "to": "esc-inaction" },
-        { "id": "nothing", "label": { "uz": "Umumiy javob, hech narsa oʻzgarmadi", "ru": "Отписка, ничего не изменилось" }, "set": { "reason": "formal" }, "to": "esc-inaction" }
+        {
+          "id": "measures",
+          "label": {
+            "uz": "Choralar koʻrildi",
+            "ru": "Меры приняты"
+          },
+          "hint": {
+            "uz": "Qarz aniqlandi, ish joyiga yuborildi, qidiruv eʼlon qilindi",
+            "ru": "Долг определён, документ направлен работодателю, объявлен розыск"
+          },
+          "to": "done-enforcement"
+        },
+        {
+          "id": "docs",
+          "label": {
+            "uz": "Qoʻshimcha hujjat soʻraldi",
+            "ru": "Запросили документы"
+          },
+          "to": "act-officer"
+        },
+        {
+          "id": "refused",
+          "label": {
+            "uz": "Rad etildi",
+            "ru": "Отказали"
+          },
+          "set": {
+            "reason": "refusal"
+          },
+          "to": "esc-inaction"
+        },
+        {
+          "id": "nothing",
+          "label": {
+            "uz": "Umumiy javob, hech narsa oʻzgarmadi",
+            "ru": "Отписка, ничего не изменилось"
+          },
+          "set": {
+            "reason": "formal"
+          },
+          "to": "esc-inaction"
+        }
       ]
     },
     {
@@ -351,34 +921,103 @@
       "station": "ijro",
       "authority": "bpi-higher",
       "documentId": "inaction-complaint",
-      "legalBasisIds": ["ijro-86-1", "murojaat-28"],
-      "deadline": { "days": 10, "unit": "calendar", "label": { "uz": "Shikoyat berish muddati, xabar olgan kundan", "ru": "Срок подачи жалобы, со дня, когда вы узнали" }, "legalBasisId": "ijro-86-1" },
-      "title": { "uz": "Keyingi bosqich: ijrochi ustidan shikoyat", "ru": "Следующая ступень: жалоба на исполнителя" },
-      "body": { "uz": "Ijrochi qonunda belgilangan vaqtda ishlamasa, uning harakatsizligi ustidan yuqori turuvchi boshqarmaga yoki maʼmuriy sudga shikoyat qilinadi. Shikoyat 10 kun ichida beriladi.", "ru": "Если исполнитель не действует в установленный срок, на его бездействие жалуются в вышестоящее управление или в административный суд. Жалобу подают в течение 10 дней." },
+      "legalBasisIds": [
+        "ijro-86-1",
+        "murojaat-28"
+      ],
+      "deadline": {
+        "days": 10,
+        "unit": "calendar",
+        "label": {
+          "uz": "Shikoyat berish muddati, xabar olgan kundan",
+          "ru": "Срок подачи жалобы, со дня, когда вы узнали"
+        },
+        "legalBasisId": "ijro-86-1"
+      },
+      "title": {
+        "uz": "Keyingi bosqich: ijrochi ustidan shikoyat",
+        "ru": "Следующая ступень: жалоба на исполнителя"
+      },
+      "body": {
+        "uz": "Ijrochi qonunda belgilangan vaqtda ishlamasa, uning harakatsizligi ustidan yuqori turuvchi boshqarmaga yoki maʼmuriy sudga shikoyat qilinadi. Shikoyat 10 kun ichida beriladi.",
+        "ru": "Если исполнитель не действует в установленный срок, на его бездействие жалуются в вышестоящее управление или в административный суд. Жалобу подают в течение 10 дней."
+      },
       "options": [
-        { "id": "submitted", "label": { "uz": "Shikoyat topshirildi", "ru": "Жалоба подана" }, "to": "wait-complaint" },
-        { "id": "lawyer", "label": { "uz": "Yuristni ulash", "ru": "Подключить юриста" }, "to": "spec-lawyer" }
+        {
+          "id": "submitted",
+          "label": {
+            "uz": "Shikoyat topshirildi",
+            "ru": "Жалоба подана"
+          },
+          "to": "wait-complaint"
+        },
+        {
+          "id": "lawyer",
+          "label": {
+            "uz": "Yuristni ulash",
+            "ru": "Подключить юриста"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
       "id": "wait-complaint",
       "kind": "wait",
       "station": "ijro",
-      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Shikoyatga javob muddati", "ru": "Срок ответа на жалобу" }, "legalBasisId": "murojaat-28" },
-      "title": { "uz": "Shikoyat koʻrib chiqilmoqda", "ru": "Жалоба на рассмотрении" },
+      "deadline": {
+        "days": 15,
+        "unit": "calendar",
+        "label": {
+          "uz": "Shikoyatga javob muddati",
+          "ru": "Срок ответа на жалобу"
+        },
+        "legalBasisId": "murojaat-28"
+      },
+      "title": {
+        "uz": "Shikoyat koʻrib chiqilmoqda",
+        "ru": "Жалоба на рассмотрении"
+      },
       "options": [
-        { "id": "solved", "label": { "uz": "Ijro boshlandi", "ru": "Исполнение сдвинулось" }, "to": "done-enforcement" },
-        { "id": "still", "label": { "uz": "Hech narsa oʻzgarmadi", "ru": "Ничего не изменилось" }, "to": "spec-lawyer" }
+        {
+          "id": "solved",
+          "label": {
+            "uz": "Ijro boshlandi",
+            "ru": "Исполнение сдвинулось"
+          },
+          "to": "done-enforcement"
+        },
+        {
+          "id": "still",
+          "label": {
+            "uz": "Hech narsa oʻzgarmadi",
+            "ru": "Ничего не изменилось"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
       "id": "done-enforcement",
       "kind": "done",
       "station": "ijro",
-      "title": { "uz": "Ijro ketmoqda", "ru": "Исполнение идёт" },
-      "body": { "uz": "Toʻlovlarni MIB.UZ da kuzating. Pul yana kelmay qolsa, «Bajarilmayapti» tugmasini bosing va biz keyingi bosqichni koʻrsatamiz.", "ru": "Следите за платежами в MIB.UZ. Если деньги снова перестанут приходить, нажмите «Не исполняется», и мы покажем следующую ступень." },
+      "title": {
+        "uz": "Ijro ketmoqda",
+        "ru": "Исполнение идёт"
+      },
+      "body": {
+        "uz": "Toʻlovlarni MIB.UZ da kuzating. Pul yana kelmay qolsa, «Bajarilmayapti» tugmasini bosing va biz keyingi bosqichni koʻrsatamiz.",
+        "ru": "Следите за платежами в MIB.UZ. Если деньги снова перестанут приходить, нажмите «Не исполняется», и мы покажем следующую ступень."
+      },
       "options": [
-        { "id": "again", "label": { "uz": "Bajarilmayapti", "ru": "Не исполняется" }, "to": "q-months" }
+        {
+          "id": "again",
+          "label": {
+            "uz": "Bajarilmayapti",
+            "ru": "Не исполняется"
+          },
+          "to": "q-months"
+        }
       ]
     },
     {
@@ -387,50 +1026,173 @@
       "station": "hujjat",
       "authority": "bpi-district",
       "documentId": "bpi-accept",
-      "legalBasisIds": ["ijro-23"],
-      "deadline": { "days": 1, "unit": "working", "label": { "uz": "Ijrochi ish qoʻzgʻatishi kerak", "ru": "Исполнитель должен возбудить производство" }, "legalBasisId": "ijro-23" },
-      "title": { "uz": "Hujjatni ijroga topshirish", "ru": "Передать документ на исполнение" },
-      "body": { "uz": "Ijrochi hujjatni olgan kundan boshlab bir ish kuni ichida ish qoʻzgʻatadi va qarzdorga ixtiyoriy toʻlash uchun 15 kungacha muddat beradi.", "ru": "Исполнитель возбуждает производство в течение одного рабочего дня после получения документа и даёт должнику до 15 дней на добровольную уплату." },
+      "legalBasisIds": [
+        "ijro-23"
+      ],
+      "deadline": {
+        "days": 1,
+        "unit": "working",
+        "label": {
+          "uz": "Ijrochi ish qoʻzgʻatishi kerak",
+          "ru": "Исполнитель должен возбудить производство"
+        },
+        "legalBasisId": "ijro-23"
+      },
+      "title": {
+        "uz": "Hujjatni ijroga topshirish",
+        "ru": "Передать документ на исполнение"
+      },
+      "body": {
+        "uz": "Ijrochi hujjatni olgan kundan boshlab bir ish kuni ichida ish qoʻzgʻatadi va qarzdorga ixtiyoriy toʻlash uchun 15 kungacha muddat beradi.",
+        "ru": "Исполнитель возбуждает производство в течение одного рабочего дня после получения документа и даёт должнику до 15 дней на добровольную уплату."
+      },
       "steps": [
-        { "uz": "Ijro hujjatining aslini ilova qiling", "ru": "Приложите подлинник исполнительного документа" },
-        { "uz": "Qarzdorning ish joyini bilsangiz yozing", "ru": "Укажите место работы должника, если знаете" },
-        { "uz": "Boʻlimga topshiring va qabul sanasini yozdiring", "ru": "Сдайте в отдел и попросите отметить дату приёма" }
+        {
+          "uz": "Ijro hujjatining aslini ilova qiling",
+          "ru": "Приложите подлинник исполнительного документа"
+        },
+        {
+          "uz": "Qarzdorning ish joyini bilsangiz yozing",
+          "ru": "Укажите место работы должника, если знаете"
+        },
+        {
+          "uz": "Boʻlimga topshiring va qabul sanasini yozdiring",
+          "ru": "Сдайте в отдел и попросите отметить дату приёма"
+        }
       ],
       "options": [
-        { "id": "submitted", "label": { "uz": "Topshirildi", "ru": "Подано" }, "to": "wait-bpi-accept" }
+        {
+          "id": "submitted",
+          "label": {
+            "uz": "Topshirildi",
+            "ru": "Подано"
+          },
+          "to": "wait-bpi-accept"
+        }
       ]
     },
     {
       "id": "wait-bpi-accept",
       "kind": "wait",
       "station": "topshirish",
-      "deadline": { "days": 15, "unit": "calendar", "label": { "uz": "Ixtiyoriy toʻlash muddati", "ru": "Срок добровольной уплаты" }, "legalBasisId": "ijro-23" },
-      "title": { "uz": "Ish qoʻzgʻatilishini kutyapmiz", "ru": "Ждём возбуждения производства" },
+      "deadline": {
+        "days": 15,
+        "unit": "calendar",
+        "label": {
+          "uz": "Ixtiyoriy toʻlash muddati",
+          "ru": "Срок добровольной уплаты"
+        },
+        "legalBasisId": "ijro-23"
+      },
+      "title": {
+        "uz": "Ish qoʻzgʻatilishini kutyapmiz",
+        "ru": "Ждём возбуждения производства"
+      },
       "options": [
-        { "id": "opened", "label": { "uz": "Ish ochildi, lekin toʻlov yoʻq", "ru": "Производство открыто, но платежей нет" }, "to": "q-months" },
-        { "id": "paid", "label": { "uz": "Toʻlovlar boshlandi", "ru": "Платежи начались" }, "to": "done-enforcement" },
-        { "id": "silent", "label": { "uz": "Javob yoʻq", "ru": "Ответа нет" }, "set": { "reason": "silence" }, "to": "esc-inaction" }
+        {
+          "id": "opened",
+          "label": {
+            "uz": "Ish ochildi, lekin toʻlov yoʻq",
+            "ru": "Производство открыто, но платежей нет"
+          },
+          "to": "q-months"
+        },
+        {
+          "id": "paid",
+          "label": {
+            "uz": "Toʻlovlar boshlandi",
+            "ru": "Платежи начались"
+          },
+          "to": "done-enforcement"
+        },
+        {
+          "id": "silent",
+          "label": {
+            "uz": "Javob yoʻq",
+            "ru": "Ответа нет"
+          },
+          "set": {
+            "reason": "silence"
+          },
+          "to": "esc-inaction"
+        }
       ]
     },
     {
       "id": "q-agree",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Ikkinchi ota-ona bilan kelisha olasizmi?", "ru": "Можете договориться со вторым родителем?" },
+      "title": {
+        "uz": "Ikkinchi ota-ona bilan kelisha olasizmi?",
+        "ru": "Можете договориться со вторым родителем?"
+      },
       "options": [
-        { "id": "yes", "label": { "uz": "Ha, u toʻlashga tayyor", "ru": "Да, он готов платить" }, "set": { "agree": "yes" }, "to": "q-paternity" },
-        { "id": "maybe", "label": { "uz": "Gaplashib koʻrish mumkin", "ru": "Можно попробовать поговорить" }, "set": { "agree": "maybe" }, "to": "q-paternity" },
-        { "id": "no", "label": { "uz": "Yoʻq", "ru": "Нет" }, "set": { "agree": "no" }, "to": "q-paternity" }
+        {
+          "id": "yes",
+          "label": {
+            "uz": "Ha, u toʻlashga tayyor",
+            "ru": "Да, он готов платить"
+          },
+          "set": {
+            "agree": "yes"
+          },
+          "to": "q-paternity"
+        },
+        {
+          "id": "maybe",
+          "label": {
+            "uz": "Gaplashib koʻrish mumkin",
+            "ru": "Можно попробовать поговорить"
+          },
+          "set": {
+            "agree": "maybe"
+          },
+          "to": "q-paternity"
+        },
+        {
+          "id": "no",
+          "label": {
+            "uz": "Yoʻq",
+            "ru": "Нет"
+          },
+          "set": {
+            "agree": "no"
+          },
+          "to": "q-paternity"
+        }
       ]
     },
     {
       "id": "q-paternity",
       "kind": "question",
       "station": "holat",
-      "title": { "uz": "Bolaning tugʻilganlik guvohnomasida ota koʻrsatilganmi?", "ru": "В свидетельстве о рождении указан отец?" },
+      "title": {
+        "uz": "Bolaning tugʻilganlik guvohnomasida ota koʻrsatilganmi?",
+        "ru": "В свидетельстве о рождении указан отец?"
+      },
       "options": [
-        { "id": "yes", "label": { "uz": "Ha", "ru": "Да" }, "set": { "paternity": "yes" }, "to": "q-children-want" },
-        { "id": "no", "label": { "uz": "Yoʻq yoki nizo bor", "ru": "Нет или есть спор" }, "set": { "paternity": "no" }, "to": "q-children-want" }
+        {
+          "id": "yes",
+          "label": {
+            "uz": "Ha",
+            "ru": "Да"
+          },
+          "set": {
+            "paternity": "yes"
+          },
+          "to": "q-children-want"
+        },
+        {
+          "id": "no",
+          "label": {
+            "uz": "Yoʻq yoki nizo bor",
+            "ru": "Нет или есть спор"
+          },
+          "set": {
+            "paternity": "no"
+          },
+          "to": "q-children-want"
+        }
       ]
     },
     {
@@ -440,8 +1202,14 @@
       "field": "children",
       "min": 1,
       "max": 12,
-      "unit": { "uz": "bola", "ru": "детей" },
-      "title": { "uz": "Necha bola uchun aliment kerak?", "ru": "На скольких детей нужны алименты?" },
+      "unit": {
+        "uz": "bola",
+        "ru": "детей"
+      },
+      "title": {
+        "uz": "Necha bola uchun aliment kerak?",
+        "ru": "На скольких детей нужны алименты?"
+      },
       "next": "path-want"
     },
     {
@@ -449,17 +1217,85 @@
       "kind": "path",
       "station": "yol",
       "calc": "alimonyAmount",
-      "legalBasisIds": ["sk-99", "sk-136", "boj-8"],
-      "title": { "uz": "Toʻrt yoʻl bor", "ru": "Есть четыре пути" },
+      "legalBasisIds": [
+        "sk-99",
+        "sk-136",
+        "boj-8"
+      ],
+      "title": {
+        "uz": "Toʻrt yoʻl bor",
+        "ru": "Есть четыре пути"
+      },
       "body": {
         "uz": "Toʻlovchining rasmiy daromadi boʻlmasa, aliment respublikadagi oʻrtacha ish haqidan hisoblanadi: oyiga taxminan {{monthly}}. Sudga murojaat qilsangiz davlat boji toʻlanmaydi, aliment ariza berilgan kundan boshlab undiriladi.",
         "ru": "Если у плательщика нет официального дохода, алименты считают от средней зарплаты по республике: примерно {{monthly}} в месяц. Госпошлина при обращении в суд не платится, алименты взыскиваются со дня подачи заявления."
       },
       "options": [
-        { "id": "notary", "label": { "uz": "Notarial kelishuv", "ru": "Нотариальное соглашение" }, "hint": { "uz": "Agar u toʻlashga rozi boʻlsa. Kelishuv asosida ijro varaqasi olinadi", "ru": "Если он согласен платить. По соглашению выдаётся исполнительный лист" }, "term": { "uz": "Ijro varaqasi 25 kungacha", "ru": "Исполнительный лист до 25 дней" }, "to": "act-notary" },
-        { "id": "mediation", "label": { "uz": "Mediatsiya", "ru": "Медиация" }, "hint": { "uz": "Mediator kelishuvga yordam beradi", "ru": "Медиатор поможет договориться" }, "term": { "uz": "Ijro varaqasi 25 kungacha", "ru": "Исполнительный лист до 25 дней" }, "to": "spec-mediator" },
-        { "id": "order", "recommended": true, "label": { "uz": "Sud buyrugʻi", "ru": "Судебный приказ" }, "hint": { "uz": "Otalik boʻyicha nizo boʻlmasa, sud chaqirmasdan chiqariladi", "ru": "Если нет спора об отцовстве, выносится без вызова сторон" }, "term": { "uz": "Kamida 16 kun", "ru": "Минимум 16 дней" }, "to": "act-court-order" },
-        { "id": "claim", "label": { "uz": "Daʼvo arizasi", "ru": "Исковое заявление" }, "hint": { "uz": "Otalik yoki summa boʻyicha nizo boʻlsa", "ru": "Если есть спор об отцовстве или сумме" }, "term": { "uz": "Kamida 45 kun", "ru": "Минимум 45 дней" }, "to": "spec-lawyer" }
+        {
+          "id": "notary",
+          "label": {
+            "uz": "Notarial kelishuv",
+            "ru": "Нотариальное соглашение"
+          },
+          "hint": {
+            "uz": "Agar u toʻlashga rozi boʻlsa. Kelishuv asosida ijro varaqasi olinadi",
+            "ru": "Если он согласен платить. По соглашению выдаётся исполнительный лист"
+          },
+          "term": {
+            "uz": "Ijro varaqasi 25 kungacha",
+            "ru": "Исполнительный лист до 25 дней"
+          },
+          "to": "act-notary"
+        },
+        {
+          "id": "mediation",
+          "label": {
+            "uz": "Mediatsiya",
+            "ru": "Медиация"
+          },
+          "hint": {
+            "uz": "Mediator kelishuvga yordam beradi",
+            "ru": "Медиатор поможет договориться"
+          },
+          "term": {
+            "uz": "Ijro varaqasi 25 kungacha",
+            "ru": "Исполнительный лист до 25 дней"
+          },
+          "to": "spec-mediator"
+        },
+        {
+          "id": "order",
+          "recommended": true,
+          "label": {
+            "uz": "Sud buyrugʻi",
+            "ru": "Судебный приказ"
+          },
+          "hint": {
+            "uz": "Otalik boʻyicha nizo boʻlmasa, sud chaqirmasdan chiqariladi",
+            "ru": "Если нет спора об отцовстве, выносится без вызова сторон"
+          },
+          "term": {
+            "uz": "Kamida 16 kun",
+            "ru": "Минимум 16 дней"
+          },
+          "to": "act-court-order"
+        },
+        {
+          "id": "claim",
+          "label": {
+            "uz": "Daʼvo arizasi",
+            "ru": "Исковое заявление"
+          },
+          "hint": {
+            "uz": "Otalik yoki summa boʻyicha nizo boʻlsa",
+            "ru": "Если есть спор об отцовстве или сумме"
+          },
+          "term": {
+            "uz": "Kamida 45 kun",
+            "ru": "Минимум 45 дней"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
@@ -468,25 +1304,62 @@
       "station": "hujjat",
       "authority": "notary",
       "documentId": "notary-agreement",
-      "legalBasisIds": ["sk-131"],
-      "title": { "uz": "Kelishuv loyihasi tayyor", "ru": "Проект соглашения готов" },
-      "body": { "uz": "Kelishuv yozma tuziladi va notarius tasdiqlaydi. Summa sud undirishi mumkin boʻlgan miqdordan kam boʻlmasligi kerak.", "ru": "Соглашение заключается письменно и удостоверяется нотариусом. Сумма не может быть ниже той, что взыскал бы суд." },
+      "legalBasisIds": [
+        "sk-131"
+      ],
+      "title": {
+        "uz": "Kelishuv loyihasi tayyor",
+        "ru": "Проект соглашения готов"
+      },
+      "body": {
+        "uz": "Kelishuv yozma tuziladi va notarius tasdiqlaydi. Summa sud undirishi mumkin boʻlgan miqdordan kam boʻlmasligi kerak.",
+        "ru": "Соглашение заключается письменно и удостоверяется нотариусом. Сумма не может быть ниже той, что взыскал бы суд."
+      },
       "steps": [
-        { "uz": "Summa va toʻlov kunini ikkinchi ota-ona bilan kelishib oling", "ru": "Согласуйте сумму и день платежа со вторым родителем" },
-        { "uz": "Notariusga birga boring", "ru": "Сходите к нотариусу вместе" }
+        {
+          "uz": "Summa va toʻlov kunini ikkinchi ota-ona bilan kelishib oling",
+          "ru": "Согласуйте сумму и день платежа со вторым родителем"
+        },
+        {
+          "uz": "Notariusga birga boring",
+          "ru": "Сходите к нотариусу вместе"
+        }
       ],
       "options": [
-        { "id": "signed", "label": { "uz": "Kelishuv tasdiqlandi", "ru": "Соглашение удостоверено" }, "to": "done-agreement" }
+        {
+          "id": "signed",
+          "label": {
+            "uz": "Kelishuv tasdiqlandi",
+            "ru": "Соглашение удостоверено"
+          },
+          "to": "done-agreement"
+        }
       ]
     },
     {
       "id": "done-agreement",
       "kind": "done",
       "station": "ijro",
-      "title": { "uz": "Kelishuv kuchga kirdi", "ru": "Соглашение вступило в силу" },
-      "body": { "uz": "Toʻlovlar kelmay qolsa, kelishuv asosida olingan ijro varaqasini Majburiy ijro byurosiga topshirasiz. Shunda «Bajarilmayapti» tugmasini bosing.", "ru": "Если платежи прекратятся, исполнительный лист по соглашению подаётся в Бюро принудительного исполнения. Тогда нажмите «Не исполняется»." },
+      "title": {
+        "uz": "Kelishuv kuchga kirdi",
+        "ru": "Соглашение вступило в силу"
+      },
+      "body": {
+        "uz": "Toʻlovlar kelmay qolsa, kelishuv asosida olingan ijro varaqasini Majburiy ijro byurosiga topshirasiz. Shunda «Bajarilmayapti» tugmasini bosing.",
+        "ru": "Если платежи прекратятся, исполнительный лист по соглашению подаётся в Бюро принудительного исполнения. Тогда нажмите «Не исполняется»."
+      },
       "options": [
-        { "id": "again", "label": { "uz": "Bajarilmayapti", "ru": "Не исполняется" }, "set": { "hasDoc": "notary" }, "to": "q-bpi" }
+        {
+          "id": "again",
+          "label": {
+            "uz": "Bajarilmayapti",
+            "ru": "Не исполняется"
+          },
+          "set": {
+            "hasDoc": "notary"
+          },
+          "to": "q-bpi"
+        }
       ]
     },
     {
@@ -495,48 +1368,154 @@
       "station": "hujjat",
       "authority": "court-civil",
       "documentId": "court-order",
-      "legalBasisIds": ["sk-96", "sk-99", "sk-136", "boj-8"],
-      "title": { "uz": "Sud buyrugʻi uchun ariza tayyor", "ru": "Заявление о судебном приказе готово" },
-      "body": { "uz": "Arizani javobgar yoki oʻzingiz yashaydigan joydagi sudga berasiz. Davlat boji toʻlanmaydi.", "ru": "Заявление подаётся в суд по месту жительства ответчика или по вашему. Госпошлина не платится." },
+      "legalBasisIds": [
+        "sk-96",
+        "sk-99",
+        "sk-136",
+        "boj-8"
+      ],
+      "title": {
+        "uz": "Sud buyrugʻi uchun ariza tayyor",
+        "ru": "Заявление о судебном приказе готово"
+      },
+      "body": {
+        "uz": "Arizani javobgar yoki oʻzingiz yashaydigan joydagi sudga berasiz. Davlat boji toʻlanmaydi.",
+        "ru": "Заявление подаётся в суд по месту жительства ответчика или по вашему. Госпошлина не платится."
+      },
       "steps": [
-        { "uz": "Bolaning tugʻilganlik guvohnomasi nusxasini ilova qiling", "ru": "Приложите копию свидетельства о рождении" },
-        { "uz": "cabinet.sud.uz orqali yoki sud devonxonasiga topshiring", "ru": "Подайте через cabinet.sud.uz или в канцелярию суда" }
+        {
+          "uz": "Bolaning tugʻilganlik guvohnomasi nusxasini ilova qiling",
+          "ru": "Приложите копию свидетельства о рождении"
+        },
+        {
+          "uz": "cabinet.sud.uz orqali yoki sud devonxonasiga topshiring",
+          "ru": "Подайте через cabinet.sud.uz или в канцелярию суда"
+        }
       ],
       "options": [
-        { "id": "submitted", "label": { "uz": "Topshirildi", "ru": "Подано" }, "to": "wait-court" }
+        {
+          "id": "submitted",
+          "label": {
+            "uz": "Topshirildi",
+            "ru": "Подано"
+          },
+          "to": "wait-court"
+        }
       ]
     },
     {
       "id": "wait-court",
       "kind": "wait",
       "station": "topshirish",
-      "title": { "uz": "Sud qarorini kutyapmiz", "ru": "Ждём решения суда" },
-      "body": { "uz": "Buyruq tartibida ish odatda kamida 16 kun davom etadi. Holatni cabinet.sud.uz da kuzating.", "ru": "В приказном порядке дело занимает обычно не меньше 16 дней. Статус - на cabinet.sud.uz." },
+      "title": {
+        "uz": "Sud qarorini kutyapmiz",
+        "ru": "Ждём решения суда"
+      },
+      "body": {
+        "uz": "Buyruq tartibida ish odatda kamida 16 kun davom etadi. Holatni cabinet.sud.uz da kuzating.",
+        "ru": "В приказном порядке дело занимает обычно не меньше 16 дней. Статус - на cabinet.sud.uz."
+      },
       "options": [
-        { "id": "issued", "label": { "uz": "Buyruq chiqdi", "ru": "Приказ выдан" }, "set": { "hasDoc": "court" }, "to": "act-bpi-accept" },
-        { "id": "rejected", "label": { "uz": "Rad etildi yoki eʼtiroz bildirildi", "ru": "Отказ или возражение должника" }, "to": "spec-lawyer" }
+        {
+          "id": "issued",
+          "label": {
+            "uz": "Buyruq chiqdi",
+            "ru": "Приказ выдан"
+          },
+          "set": {
+            "hasDoc": "court"
+          },
+          "to": "act-bpi-accept"
+        },
+        {
+          "id": "rejected",
+          "label": {
+            "uz": "Rad etildi yoki eʼtiroz bildirildi",
+            "ru": "Отказ или возражение должника"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
       "id": "q-resp-from",
       "kind": "question",
       "station": "javob",
-      "title": { "uz": "Javob kimdan keldi?", "ru": "От кого пришёл ответ?" },
+      "title": {
+        "uz": "Javob kimdan keldi?",
+        "ru": "От кого пришёл ответ?"
+      },
       "options": [
-        { "id": "bpi", "label": { "uz": "Davlat ijrochisidan", "ru": "От государственного исполнителя" }, "to": "resp-officer" },
-        { "id": "court", "label": { "uz": "Suddan", "ru": "Из суда" }, "to": "resp-court" },
-        { "id": "other", "label": { "uz": "Boshqa idoradan", "ru": "Из другого органа" }, "to": "spec-lawyer" }
+        {
+          "id": "bpi",
+          "label": {
+            "uz": "Davlat ijrochisidan",
+            "ru": "От государственного исполнителя"
+          },
+          "to": "resp-officer"
+        },
+        {
+          "id": "court",
+          "label": {
+            "uz": "Suddan",
+            "ru": "Из суда"
+          },
+          "to": "resp-court"
+        },
+        {
+          "id": "other",
+          "label": {
+            "uz": "Boshqa idoradan",
+            "ru": "Из другого органа"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
       "id": "resp-court",
       "kind": "response",
       "station": "javob",
-      "title": { "uz": "Sud nima deb javob berdi?", "ru": "Что ответил суд?" },
+      "title": {
+        "uz": "Sud nima deb javob berdi?",
+        "ru": "Что ответил суд?"
+      },
       "options": [
-        { "id": "issued", "label": { "uz": "Buyruq yoki qaror chiqdi", "ru": "Выдан приказ или решение" }, "hint": { "uz": "Endi uni ijroga topshirish kerak", "ru": "Теперь его нужно передать на исполнение" }, "set": { "hasDoc": "court" }, "to": "act-bpi-accept" },
-        { "id": "returned", "label": { "uz": "Ariza qaytarildi", "ru": "Заявление возвращено" }, "to": "path-want" },
-        { "id": "cancelled", "label": { "uz": "Buyruq bekor qilindi", "ru": "Приказ отменён" }, "hint": { "uz": "Qarzdor eʼtiroz bildirdi, endi daʼvo kerak", "ru": "Должник возразил, теперь нужен иск" }, "to": "spec-lawyer" }
+        {
+          "id": "issued",
+          "label": {
+            "uz": "Buyruq yoki qaror chiqdi",
+            "ru": "Выдан приказ или решение"
+          },
+          "hint": {
+            "uz": "Endi uni ijroga topshirish kerak",
+            "ru": "Теперь его нужно передать на исполнение"
+          },
+          "set": {
+            "hasDoc": "court"
+          },
+          "to": "act-bpi-accept"
+        },
+        {
+          "id": "returned",
+          "label": {
+            "uz": "Ariza qaytarildi",
+            "ru": "Заявление возвращено"
+          },
+          "to": "path-want"
+        },
+        {
+          "id": "cancelled",
+          "label": {
+            "uz": "Buyruq bekor qilindi",
+            "ru": "Приказ отменён"
+          },
+          "hint": {
+            "uz": "Qarzdor eʼtiroz bildirdi, endi daʼvo kerak",
+            "ru": "Должник возразил, теперь нужен иск"
+          },
+          "to": "spec-lawyer"
+        }
       ]
     },
     {
@@ -544,10 +1523,23 @@
       "kind": "specialist",
       "station": "yol",
       "specialistKind": "mediator",
-      "title": { "uz": "Mediator tanlang", "ru": "Выберите медиатора" },
-      "body": { "uz": "Mediator ikkala tomon bilan uchrashib, kelishuvga yordam beradi. Mediativ kelishuv asosida ijro varaqasi olinadi.", "ru": "Медиатор встречается с обеими сторонами и помогает договориться. По медиативному соглашению выдаётся исполнительный лист." },
+      "title": {
+        "uz": "Mediator tanlang",
+        "ru": "Выберите медиатора"
+      },
+      "body": {
+        "uz": "Mediator ikkala tomon bilan uchrashib, kelishuvga yordam beradi. Mediativ kelishuv asosida ijro varaqasi olinadi.",
+        "ru": "Медиатор встречается с обеими сторонами и помогает договориться. По медиативному соглашению выдаётся исполнительный лист."
+      },
       "options": [
-        { "id": "sent", "label": { "uz": "Ariza yuborish", "ru": "Отправить заявку" }, "to": "done-handoff" }
+        {
+          "id": "sent",
+          "label": {
+            "uz": "Ariza yuborish",
+            "ru": "Отправить заявку"
+          },
+          "to": "done-handoff"
+        }
       ]
     },
     {
@@ -555,20 +1547,46 @@
       "kind": "specialist",
       "station": "ijro",
       "specialistKind": "lawyer",
-      "title": { "uz": "Ishni yuristga topshiring", "ru": "Передайте дело юристу" },
-      "body": { "uz": "Yurist ish kartochkasini va barcha hujjatlar tarixini oladi, qayta tushuntirish shart emas.", "ru": "Юрист получит карточку дела и всю историю документов, объяснять заново не придётся." },
+      "title": {
+        "uz": "Ishni yuristga topshiring",
+        "ru": "Передайте дело юристу"
+      },
+      "body": {
+        "uz": "Yurist ish kartochkasini va barcha hujjatlar tarixini oladi, qayta tushuntirish shart emas.",
+        "ru": "Юрист получит карточку дела и всю историю документов, объяснять заново не придётся."
+      },
       "options": [
-        { "id": "sent", "label": { "uz": "Ariza yuborish", "ru": "Отправить заявку" }, "to": "done-handoff" }
+        {
+          "id": "sent",
+          "label": {
+            "uz": "Ariza yuborish",
+            "ru": "Отправить заявку"
+          },
+          "to": "done-handoff"
+        }
       ]
     },
     {
       "id": "done-handoff",
       "kind": "done",
       "station": "ijro",
-      "title": { "uz": "Ariza yuborildi", "ru": "Заявка отправлена" },
-      "body": { "uz": "Mutaxassis ish kartochkasini oldi va siz bilan bogʻlanadi.", "ru": "Специалист получил карточку дела и свяжется с вами." },
+      "title": {
+        "uz": "Ariza yuborildi",
+        "ru": "Заявка отправлена"
+      },
+      "body": {
+        "uz": "Mutaxassis ish kartochkasini oldi va siz bilan bogʻlanadi.",
+        "ru": "Специалист получил карточку дела и свяжется с вами."
+      },
       "options": [
-        { "id": "restart", "label": { "uz": "Boshqa vaziyat", "ru": "Другая ситуация" }, "to": "q-has-doc" }
+        {
+          "id": "restart",
+          "label": {
+            "uz": "Boshqa vaziyat",
+            "ru": "Другая ситуация"
+          },
+          "to": "q-has-doc"
+        }
       ]
     }
   ]

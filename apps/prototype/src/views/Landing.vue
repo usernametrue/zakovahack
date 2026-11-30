@@ -9,6 +9,9 @@ import Guilloche from '../components/Guilloche.vue'
 import DocSheet from '../components/DocSheet.vue'
 import TopBar from '../components/TopBar.vue'
 import SiteFooter from '../components/SiteFooter.vue'
+import AiBox from '../components/AiBox.vue'
+import Compare from '../components/Compare.vue'
+import IntegrationHub from '../components/IntegrationHub.vue'
 
 const lang = computed(() => state.lang)
 const focus = ref<string | null>(null)
@@ -88,7 +91,8 @@ onBeforeUnmount(() => io?.disconnect())
         <div class="hero-copy">
           <h1>{{ ui('heroTitle', lang) }}</h1>
           <p class="lead">{{ ui('heroLead', lang) }}</p>
-          <p class="pick" id="pick">{{ ui('heroPick', lang) }}</p>
+          <AiBox :lang="lang" @focus-line="focus = $event" />
+          <p class="pick" id="pick">{{ ui('aiOr', lang) }}</p>
           <ul class="tickets" aria-labelledby="pick">
             <li v-for="tk in tickets" :key="tk.entry.id">
               <button
@@ -130,6 +134,14 @@ onBeforeUnmount(() => io?.disconnect())
       </div>
     </section>
 
+    <section id="diff" class="diff">
+      <div class="wrap">
+        <h2>{{ ui('cmpTitle', lang) }}</h2>
+        <p class="sub narrow">{{ ui('cmpLead', lang) }}</p>
+        <Compare :lang="lang" />
+      </div>
+    </section>
+
     <section id="how" class="how" ref="howEl" :class="{ seen: howSeen }">
       <div class="wrap">
         <h2>{{ ui('howTitle', lang) }}</h2>
@@ -156,6 +168,17 @@ onBeforeUnmount(() => io?.disconnect())
           <div class="under" aria-hidden="true"></div>
           <DocSheet v-if="docSeen" :route="routes.alimony" doc-id="officer-request" :lang="lang" :vars="sampleVars" compact />
         </div>
+      </div>
+    </section>
+
+    <section id="hub" class="hubsec">
+      <div class="wrap">
+        <div class="hub-head">
+          <h2>{{ ui('hubTitle', lang) }}</h2>
+          <span class="plan">{{ ui('hubPlan', lang) }}</span>
+        </div>
+        <p class="sub narrow">{{ ui('hubLead', lang) }}</p>
+        <IntegrationHub :lang="lang" />
       </div>
     </section>
 
@@ -245,7 +268,8 @@ h1 {
   max-width: 34ch;
 }
 .pick {
-  margin-top: 2.2rem;
+  margin-top: 1.6rem;
+  color: var(--ink-soft);
   font-weight: 600;
 }
 .tickets {
@@ -485,6 +509,32 @@ section h2 {
   }
 }
 
+.diff {
+  padding: 5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.hubsec {
+  padding: 5rem 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+.hubsec .sub {
+  color: #b9c0cf;
+}
+.hub-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.plan {
+  border: 1.5px dashed #8f97aa;
+  color: #c6ccd8;
+  border-radius: 999px;
+  padding: 0.15rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
 .lines {
   padding: 5rem 0;
   border-top: 1px solid var(--rule);

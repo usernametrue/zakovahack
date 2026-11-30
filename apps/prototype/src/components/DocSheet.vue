@@ -5,13 +5,25 @@ import Seal from './Seal.vue'
 import { ui } from '../i18n'
 import { fullDate } from '../format'
 
-const props = defineProps<{ route: Route; docId: string; lang: Lang; vars: Record<string, string | number>; compact?: boolean }>()
+const props = defineProps<{ route: Route; docId: string; lang: Lang; vars: Record<string, string | number>; fills?: Record<string, string>; compact?: boolean }>()
 const doc = computed(() => props.route.documents[props.docId])
 const play = ref(false)
 onMounted(() => requestAnimationFrame(() => setTimeout(() => (play.value = true), 350)))
 
-// Splits text so that [placeholders] render as blanks to fill in
-const parts = (s: string) => s.split(/(\[[^\]]+\])/g).map((p) => ({ blank: p.startsWith('['), text: p.startsWith('[') ? p.slice(1, -1) : p }))
+// Splits text so that [key|label] placeholders render as auto-filled values or as blanks to fill in
+const parts = (s: string) =>
+  s.split(/(\[[^\]]+\])/g).map((p) => {
+    if (!p.startsWith('[')) return { blank: false, filled: false, text: p }
+    const inner = p.slice(1, -1)
+    const [key, label] = inner.includes('|') ? inner.split('|') : ['', inner]
+    const value = key ? props.fills?.[key] : undefined
+    return value ? { blank: false, filled: true, text: value } : { blank: true, filled: false, text: label }
+  })
+const filledCount = computed(() => {
+  const all = [t(doc.value.addressee, props.lang), t(doc.value.body, props.lang, props.vars)].flatMap(parts)
+  return { filled: all.filter((p) => p.filled).length, blank: all.filter((p) => p.blank).length }
+})
+defineExpose({ filledCount })
 const paragraphs = computed(() => t(doc.value.body, props.lang, props.vars).split('\n\n').map(parts))
 const today = computed(() => fullDate(new Date()))
 </script>
@@ -19,12 +31,12 @@ const today = computed(() => fullDate(new Date()))
 <template>
   <article class="sheet" :class="{ compact: props.compact }">
     <div class="addressee">
-      <span v-for="(p, i) in parts(t(doc.addressee, lang))" :key="i" :class="{ blank: p.blank }">{{ p.text }}</span>
-      <span class="from">{{ lang === 'uz' ? 'dan' : 'от' }} <span class="blank">{{ lang === 'uz' ? 'F.I.Sh., manzil, telefon' : 'Ф.И.О., адрес, телефон' }}</span></span>
+      <span v-for="(p, i) in parts(t(doc.addressee, lang))" :key="i" :class="{ blank: p.blank, filled: p.filled }">{{ p.text }}</span>
+      <span class="from">{{ lang === 'uz' ? 'dan' : 'от' }} <span v-if="fills?.fio" class="filled">{{ [fills.fio, fills.address, fills.phone].filter(Boolean).join(', ') }}</span><span v-else class="blank">{{ lang === 'uz' ? 'F.I.Sh., manzil, telefon' : 'Ф.И.О., адрес, телефон' }}</span></span>
     </div>
     <h3 class="title">{{ t(doc.title, lang) }}</h3>
     <p v-for="(para, i) in paragraphs" :key="i" class="para">
-      <span v-for="(p, j) in para" :key="j" :class="{ blank: p.blank }">{{ p.text }}</span>
+      <span v-for="(p, j) in para" :key="j" :class="{ blank: p.blank, filled: p.filled }">{{ p.text }}</span>
     </p>
     <div v-if="doc.attachments?.length" class="att">
       <p class="att-h">{{ ui('attachments', lang) }}:</p>
@@ -91,6 +103,22 @@ const today = computed(() => fullDate(new Date()))
   color: #31339a;
   padding: 0 0.15em;
   font-style: italic;
+}
+.filled {
+  background: linear-gradient(transparent 62%, rgba(31, 138, 112, 0.16) 62%);
+  color: #145c4b;
+  padding: 0 0.1em;
+  background-repeat: no-repeat;
+  animation: ink-in 0.6s var(--ease) both;
+}
+@keyframes ink-in {
+  from {
+    color: transparent;
+    background-size: 0 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
 }
 .att {
   margin-top: 1rem;

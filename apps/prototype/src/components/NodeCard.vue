@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick } from 'vue'
 import { addDays, getNode, t, textVars, type Case, type Lang, type Route } from '@huquqim/engine'
-import { act, stepBack, warp } from '../store'
+import { act, stepBack, warp, state } from '../store'
 import { ui } from '../i18n'
 import DocSheet from './DocSheet.vue'
 import SpecialistPicker from './SpecialistPicker.vue'
 import BasisLinks from './BasisLinks.vue'
 import { longDate } from '../format'
+import AutoFill from './AutoFill.vue'
+import SendPanel from './SendPanel.vue'
+import { fillValues } from '../profile'
+import { byAuthority } from '../integrations'
 
 const props = defineProps<{ route: Route; c: Case; lang: Lang }>()
 const node = computed(() => getNode(props.route, props.c.currentNodeId))
@@ -49,6 +53,7 @@ watch(
     ticks.value = []
     await nextTick()
     cardEl.value?.focus({ preventScroll: true })
+    if (cardEl.value && cardEl.value.getBoundingClientRect().top < 0) cardEl.value.scrollIntoView({ block: 'start', behavior: 'smooth' })
     inputEl.value?.focus()
   },
 )
@@ -66,6 +71,9 @@ const fmtDate = (d: Date) => longDate(d, props.lang)
 
 const authority = computed(() => (node.value.authority ? props.route.authorities[node.value.authority] : null))
 const basisIds = computed(() => [...new Set([...(node.value.legalBasisIds ?? []), ...(node.value.deadline ? [node.value.deadline.legalBasisId] : [])])])
+const integrated = computed(() => !!(node.value.authority && byAuthority[node.value.authority]))
+const fills = computed(() => fillValues(state.profile, props.route, props.c, props.lang))
+const autofill = ref<InstanceType<typeof AutoFill> | null>(null)
 const isDocNode = computed(() => !!node.value.documentId && (node.value.kind === 'action' || node.value.kind === 'escalation'))
 
 function choose(id: string) {
@@ -148,9 +156,11 @@ const lawyerOption = computed(() => props.route.nodes.find((n) => n.kind === 'sp
           </li>
         </ul>
 
+        <AutoFill v-if="isDocNode" ref="autofill" :lang="lang" class="no-print" />
+
         <div v-if="isDocNode && node.documentId" class="docwrap">
           <div class="print-target">
-            <DocSheet :route="route" :doc-id="node.documentId" :lang="lang" :vars="vars" />
+            <DocSheet :key="Object.keys(state.profile).length" :route="route" :doc-id="node.documentId" :lang="lang" :vars="vars" :fills="fills" />
           </div>
           <div class="doc-actions no-print">
             <button class="btn ghost small" @click="printDoc">
@@ -162,15 +172,17 @@ const lawyerOption = computed(() => props.route.nodes.find((n) => n.kind === 'sp
           </div>
         </div>
 
+        <SendPanel v-if="isDocNode && integrated" :route="route" :node="node" :lang="lang" class="no-print" @need-fill="autofill?.fill()" />
+
         <SpecialistPicker v-if="node.kind === 'specialist' && node.specialistKind" v-model="picked" :kind="node.specialistKind" :lang="lang" @update:model-value="pickErr = ''" />
         <p v-if="pickErr" class="err">{{ pickErr }}</p>
 
         <!-- options -->
         <ul v-if="node.options?.length" class="opts" :class="{ branch: node.kind === 'path', alert: overdue }">
-          <li v-for="(o, oi) in node.options" :key="o.id" :class="{ rec: o.recommended, primary: oi === 0 && (node.kind === 'action' || node.kind === 'escalation') }">
+          <li v-for="(o, oi) in node.options" :key="o.id" :class="{ rec: o.recommended, primary: oi === 0 && !integrated && (node.kind === 'action' || node.kind === 'escalation') }">
             <button class="opt" @click="choose(o.id)">
               <span class="o-main">
-                <span class="o-label">{{ tx(o.label) }}</span>
+                <span class="o-label">{{ integrated && oi === 0 && isDocNode ? ui('manualSubmitted', lang) : tx(o.label) }}</span>
                 <span v-if="o.hint" class="o-hint">{{ tx(o.hint) }}</span>
               </span>
               <span v-if="o.recommended || o.term" class="o-side">

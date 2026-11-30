@@ -12,7 +12,9 @@ const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behav
     <div class="wrap bar">
       <a href="#/" class="home" @click.prevent="goHome()"><Logo /></a>
       <nav aria-label="Asosiy">
+        <a href="#diff" @click.prevent="jump('diff')">{{ state.lang === 'uz' ? 'Farqi' : 'Отличия' }}</a>
         <a href="#how" @click.prevent="jump('how')">{{ ui('navHow', state.lang) }}</a>
+        <a href="#hub" @click.prevent="jump('hub')">{{ state.lang === 'uz' ? 'Integratsiya' : 'Интеграция' }}</a>
         <a href="#lines" @click.prevent="jump('lines')">{{ ui('navLines', state.lang) }}</a>
         <a href="#people" @click.prevent="jump('people')">{{ ui('navPeople', state.lang) }}</a>
       </nav>
